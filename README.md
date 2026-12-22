@@ -1,13 +1,37 @@
 # Player Similarity Engine
 
-**Lab 09 · Football Intelligence — Phase 4: weighted PCA and conservative exploratory archetype analysis.**  
+**Lab 09 · Football Intelligence — Phase 5: match/exposure sensitivity and cross-tournament identity diagnostics.**  
 Independent educational portfolio project by Joaquín Ferraro Gutiérrez.
 
 [Español](README_ES.md) · [Feature definitions and methodology](docs/methodology.md) · [Real-data quality evidence](snapshot/quality_report.json) · [Test log](snapshot/test_results.txt)
 
-The objective is to retrieve comparable footballers by their observed playing profile, not to predict quality, identify guaranteed transfers or rank players across positions. This release adds role-specific weighted PCA and a guarded K-means analysis to the exact, explainable KNN engine. **A private PCA preview is available; football-validity assessment and the public dashboard remain pending.**
+The objective is to retrieve comparable footballers by their observed playing profile, not to predict quality, identify guaranteed transfers or rank players across positions. This release adds historical robustness tests to the explainable KNN engine, weighted PCA and guarded cluster analysis. **A private PCA preview and statistical case dossiers are available; qualitative/video validation and the public dashboard remain pending.**
 
 ![StatsBomb source attribution](assets/statsbomb-logo-compact.png)
+
+## Phase 5 — implemented and executed
+
+[Validation methodology](docs/validation.md) · [Aggregate audit](snapshot/phase5/validation_audit.json) · [Test log](snapshot/phase5/test_results.txt)
+
+Reconciles match-role records with original feature totals, recomputes reduced queries from summed counts and actual exposure, excludes the query identity and measures top-five identity overlap under match omissions, two-sided perturbation and feature-block changes. Train-only feature fitting and scaling additionally assess same-player retrieval across tournaments in the same role (a separate diagnostic, not operational KNN).
+
+| Test | Mean top-5 overlap / retrieval |
+|---|---:|
+| Omit one query match (1,305 valid of 1,324) | 69.1% |
+| Strict subset, >=270 minutes and 3 matches (831 omissions) | 76.8% |
+| Two-sided match omissions (5,973 evaluated query trials) | 54.9% |
+| Increase/decrease one block weight by 50% (2,714 scenarios) | 89.3% |
+| Remove an entire action block (1,357 scenarios) | 66.4% |
+| Same identity across tournaments (58 directional queries, 29 identities) | 32.8% (uniform baseline 16.6%) |
+
+The first result varies meaningfully with the historical sample. The top-five match-omission results are per-query means summarized over profiles; the identity-retrieval figure is a distinct diagnostic, not a model accuracy measure. The 19/19 computational acceptance checks and 57/57 cumulative automated tests passed, and the private case-review generator provides evidence and a qualitative review worksheet, not verified video assessments.
+
+```bash
+python -m pse.validation --phase1 output/phase1 --phase2 output/phase2 --out output/phase5
+python -m pse.case_review --case PLAYER_ID:TOURNAMENT:ROLE
+```
+
+Individual rankings, omissions and case dossiers stay local; only aggregate audit evidence is published.
 
 ## Phase 4 — implemented and executed
 
@@ -176,7 +200,7 @@ Unit tests require no source data; CI runs these by default. The integration tes
 2. Role-specific feature selection, missingness and robust normalisation, style vs performance separation — **implemented and executed**.
 3. Nearest-neighbour engine, distance decomposition, exclusion of the query player's other profiles — **implemented and executed**.
 4. Clustering and PCA for exploration; identity resampling and projection diagnostics — **implemented and executed (no clustering candidate accepted)**.
-5. Validation against historical examples and robustness to match/role exposure.
+5. Historical match/exposure and weight sensitivity, train-only cross-tournament identity retrieval, statistical case dossiers — **implemented and executed**; human qualitative/video review remains pending.
 6. Bilingual standalone application and portfolio integration, subject to data rights and validation.
 
 ## Data terms and limitations

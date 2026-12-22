@@ -1,10 +1,34 @@
 # Player Similarity Engine · Lab 09
 
-Proyecto personal de Football Intelligence para explorar jugadores con estilos estadísticos similares. **Fases 1–4 completadas y ejecutadas: desde datos auditables hasta KNN explicable, PCA y análisis exploratorio de arquetipos.** La vista PCA local está disponible; quedan pendientes la validación futbolística y el dashboard público.
+Proyecto personal de Football Intelligence para explorar jugadores con estilos estadísticos similares. **Fases 1–5 completadas y ejecutadas: datos auditables, KNN explicable, PCA, arquetipos y pruebas de robustez histórica.** La vista PCA y los casos estadísticos locales están disponibles; quedan pendientes la revisión cualitativa mediante vídeo y el dashboard público.
 
 [English](README.md) · [Metodología técnica](docs/methodology.md) · [Auditoría real](snapshot/quality_report.json) · [Pruebas](snapshot/test_results.txt)
 
 ![StatsBomb source attribution](assets/statsbomb-logo-compact.png)
+
+## Fase 5 — robustez histórica y revisión de casos
+
+[Metodología](docs/validation.md) · [Auditoría agregada](snapshot/phase5/validation_audit.json) · [Pruebas](snapshot/phase5/test_results.txt)
+
+Se reconstruyen perfiles al omitir partidos a partir de los eventos y exposición originales, manteniendo el escalado del modelo. Se evalúan cambios de pesos, eliminación de bloques y perturbaciones simultáneas de consulta y candidatos, comparando poblaciones idénticas. En una prueba separada se ajustan variables y escalado exclusivamente en el torneo de referencia para buscar la misma identidad en el otro torneo, dentro del mismo rol.
+
+| Experimento | Coincidencia/recuperación top 5 |
+|---|---:|
+| Omitir partido de consulta (1.305 válidos de 1.324) | 69,1% |
+| Subconjunto estricto de 270 min y 3 partidos (831 omisiones) | 76,8% |
+| Omisiones bilaterales (5.973 consultas-ensayo evaluadas) | 54,9% |
+| Variar peso de bloque ±50% (2.714 escenarios) | 89,3% |
+| Eliminar bloque de variables (1.357 escenarios) | 66,4% |
+| Recuperación de misma identidad entre torneos (58 consultas direccionales, 29 identidades) | 32,8% (referencia uniforme 16,6%) |
+
+Los resultados no son medidas de acierto futbolístico ni probabilidades. El ranking no es perfectamente estable y debe interpretarse como lista de candidatos. Superadas las 19/19 comprobaciones computacionales y las 57/57 pruebas automatizadas acumuladas. Los casos individuales contienen evidencia y una ficha para revisión humana de vídeo, todavía pendiente.
+
+```bash
+python -m pse.validation --phase1 output/phase1 --phase2 output/phase2 --out output/phase5
+python -m pse.case_review --case PLAYER_ID:TOURNAMENT:ROLE
+```
+
+Se publican exclusivamente código y auditorías agregadas; los perfiles individuales y casos son privados.
 
 ## Fase 4 — PCA y análisis de arquetipos
 
@@ -97,6 +121,6 @@ Las instrucciones completas, incluida la prueba con cachés reales, están en [R
 
 ## Próxima fase
 
-Evaluar estabilidad de similitudes por partido y exposición, comparación entre torneos y validación cualitativa. Después, construir una interfaz bilingüe pública que permita explorar vecinos y comparar perfiles, respetando las condiciones de la fuente. El sistema será experimental, no una recomendación automática de fichaje.
+Construir una interfaz bilingüe que permita explorar vecinos, comparar perfiles y ver la evidencia de sensibilidad. Revisar la distribución permitida según las condiciones de la fuente antes de publicar; completar la validación cualitativa mediante vídeo. El sistema será experimental, no una recomendación automática de fichaje.
 
 Fuente: [StatsBomb Open Data](https://github.com/hudl/open-data). No hay conexión ni afiliación con clubes o proveedores. La licencia MIT se aplica al código propio; los datos y marcas de terceros conservan sus condiciones.
