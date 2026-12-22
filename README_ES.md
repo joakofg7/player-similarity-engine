@@ -1,10 +1,33 @@
 # Player Similarity Engine · Lab 09
 
-Proyecto personal de Football Intelligence para explorar jugadores con estilos estadísticos similares. **Fase 1 completada y ejecutada: construcción de la capa de datos auditable.** Todavía no hay modelo KNN, clustering, PCA ni interfaz interactiva.
+Proyecto personal de Football Intelligence para explorar jugadores con estilos estadísticos similares. **Fases 1 y 2 completadas y ejecutadas: capa de datos auditable y representación estadística por rol.** Todavía no hay modelo KNN, clustering, PCA ni interfaz interactiva.
 
 [English](README.md) · [Metodología técnica](docs/methodology.md) · [Auditoría real](snapshot/quality_report.json) · [Pruebas](snapshot/test_results.txt)
 
 ![StatsBomb source attribution](assets/statsbomb-logo-compact.png)
+
+## Fase 2 — preparación estadística
+
+[Metodología](docs/feature_preparation.md) · [Auditoría agregada](snapshot/phase2/quality_report.json) · [Pruebas](snapshot/phase2/test_results.txt)
+
+Se han conservado los 305 perfiles candidatos (272 jugadores distintos) y seleccionado 42 combinaciones rol-variable de 84 posibles, equivalentes a 16 métricas distintas. Se han descartado nueve por correlación (Spearman absoluta >=0,85) y otras 33 por prioridad/capacidad. Se ajustan escalas robustas por rol: logaritmo en tasas, límites percentiles 5 y 95, centrado por mediana y división por rango intercuartílico. Cada bloque de acciones retenido tiene el mismo peso total; los filtros posteriores no recalculan la referencia.
+
+| Rol | Perfiles | Variables |
+|---|---:|---:|
+| Centrales (CB) | 106 | 8 |
+| Laterales (FB) | 75 | 8 |
+| Pivotes (DM) | 46 | 7 |
+| Centrocampistas (CM) | 16 | 4 |
+| Extremos (W) | 32 | 8 |
+| Delanteros (ST) | 30 | 7 |
+
+23/23 controles específicos y 28/28 pruebas acumuladas superadas. Se conservan por separado los indicadores de rendimiento (goles, xG, porcentajes de acierto y pérdidas); 217 porcentajes de regate siguen ausentes, sin imputación. Los datos son históricos y contextuales; las acciones completadas también reflejan ejecución. No existe aún un ranking de similitud validado.
+
+```bash
+python -m pse.prepare --phase1 output/phase1 --out output/phase2
+```
+
+Los vectores individuales siguen siendo privados; GitHub contiene únicamente código y evidencia agregada.
 
 ## Resultados
 
@@ -31,6 +54,6 @@ Las instrucciones completas, incluida la prueba con cachés reales, están en [R
 
 ## Próxima fase
 
-Seleccionar métricas por rol, analizar correlaciones y nulos, normalizar distribuciones y separar estilo de rendimiento. Después se construirá la búsqueda por vecinos próximos, explicación de distancias, clustering y visualización PCA. El sistema será experimental, no una recomendación automática de fichaje.
+Construir la búsqueda por vecinos próximos con distancia ponderada dentro del mismo rol, excluir todos los perfiles del jugador de referencia y explicar las contribuciones de cada variable. Después se abordarán clustering, PCA y validación de estabilidad. El sistema será experimental, no una recomendación automática de fichaje.
 
 Fuente: [StatsBomb Open Data](https://github.com/hudl/open-data). No hay conexión ni afiliación con clubes o proveedores. La licencia MIT se aplica al código propio; los datos y marcas de terceros conservan sus condiciones.

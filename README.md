@@ -1,13 +1,37 @@
 # Player Similarity Engine
 
-**Lab 09 · Football Intelligence — Phase 1: reproducible player-role feature store.**  
+**Lab 09 · Football Intelligence — Phase 2: frozen role-specific style representation.**  
 Independent educational portfolio project by Joaquín Ferraro Gutiérrez.
 
 [Español](README_ES.md) · [Feature definitions and methodology](docs/methodology.md) · [Real-data quality evidence](snapshot/quality_report.json) · [Test log](snapshot/test_results.txt)
 
-The objective is to retrieve comparable footballers by their observed playing profile, not to predict quality, identify guaranteed transfers or rank players across positions. This release establishes the auditable data layer; **nearest-neighbour retrieval, clustering, PCA and the web dashboard are not yet implemented.**
+The objective is to retrieve comparable footballers by their observed playing profile, not to predict quality, identify guaranteed transfers or rank players across positions. This release builds on the auditable data layer and adds a fitted, role-specific style representation. **Nearest-neighbour retrieval, clustering, PCA and the web dashboard are not yet implemented.**
 
 ![StatsBomb source attribution](assets/statsbomb-logo-compact.png)
+
+## Phase 2 — implemented and executed
+
+[Feature preparation methodology](docs/feature_preparation.md) · [Aggregate quality and correlation audit](snapshot/phase2/quality_report.json) · [Full real-data test log](snapshot/phase2/test_results.txt)
+
+The exact Phase 1 feature export was rebuilt from the same pinned revision and its CSV hashes matched the original published audit. The 305 eligible profiles (272 distinct player IDs) remain intact. Role-specific candidate priorities, coverage and variation screens, Spearman redundancy pruning, robust clipping and normalisation, and equal-weight action blocks are now frozen for future retrieval.
+
+| Role | Profiles | Selected dimensions |
+|---|---:|---:|
+| CB | 106 | 8 |
+| FB | 75 | 8 |
+| DM | 46 | 7 |
+| CM | 16 | 4 |
+| W | 32 | 8 |
+| ST | 30 | 7 |
+
+42 of 84 role-feature combinations retained (16 distinct feature definitions); nine redundant candidates rejected, 33 not retained by priority/cap. All **23/23 quality checks** pass and **28/28 tests** pass across both phases, including deterministic rebuilds with real data. The normalized reference median is zero and IQR one; no selected raw or normalized Spearman pair exceeds the 0.85 exclusion threshold. Explicit performance context is separate from style, preserving 217 missing dribble completion percentages. Completed progressive action rates still depend on execution and context.
+
+```bash
+python -m pse.prepare --phase1 output/phase1 --out output/phase2
+PSE_PHASE1=output/phase1 python -m unittest discover -s tests -v
+```
+
+PowerShell: `$env:PSE_PHASE1 = "output/phase1"`. See the methodology for combined Phase 1 + Phase 2 tests, weighting and limitations. The fitted vectors remain private; the public snapshot contains aggregate diagnostics only.
 
 ## Actual validated build
 
@@ -105,7 +129,7 @@ Unit tests require no source data; CI runs these by default. The integration tes
 ## Roadmap
 
 1. Auditable historical source, time exposure, role-specific feature store — **implemented and executed**.
-2. Role-specific feature selection, missingness and robust normalisation, style vs performance separation.
+2. Role-specific feature selection, missingness and robust normalisation, style vs performance separation — **implemented and executed**.
 3. Nearest-neighbour engine, distance decomposition, exclusion of the query player's other profiles.
 4. Clustering and PCA for exploration; cohort and stability diagnostics.
 5. Validation against historical examples and robustness to match/role exposure.
