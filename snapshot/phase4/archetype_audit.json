@@ -1,0 +1,901 @@
+{
+  "accepted_roles": 0,
+  "archetypes": 0,
+  "dependencies": {
+    "joblib": "1.5.3",
+    "numpy": "2.3.5",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0"
+  },
+  "distinct_player_ids": 272,
+  "global_checks": {
+    "identity_population_reconciles": true,
+    "profile_population_reconciles": true,
+    "roles_reconcile": true
+  },
+  "passed_checks": 81,
+  "phase2_artifact_hashes": {
+    "performance_context.csv": "eb893ba1e7dbf5518d5974877dc60c83bb722be5905ebdb8c0eb71b0498f455d",
+    "style_spec.json": "d0dd5f6d758b6a715352337387ce6e9e289221fc376777049a645e775ce96fbe",
+    "style_vectors.json": "7600058bb4e6d66bf79635cecb4bf5ee27f686241bd516c7619a9ce067063188"
+  },
+  "policy": {
+    "candidate_k": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "identity_sample_fraction": 0.8,
+    "min_cluster_identities": 5,
+    "min_cluster_profile_fraction": 0.1,
+    "min_median_ari": 0.65,
+    "min_p10_ari": 0.4,
+    "min_role_identities": 25,
+    "min_silhouette": 0.25,
+    "min_valid_fraction": 0.8,
+    "n_init": 20,
+    "resamples": 30,
+    "seed": 20261222
+  },
+  "private_artifact_hashes": {
+    "profile_projection.csv": "abad804214b4e7df2e8a3bacc17793a1dd352e1642569bc8d8cc2328e5049122",
+    "role_models.json": "99d2fa75c7bb04ad344b8d0bee81a3cad912e03fafb4711daca370de72172b39"
+  },
+  "profiles": 305,
+  "role_checks": {
+    "CB": {
+      "bounded_heldout_agreement": true,
+      "cluster_counts_reconcile": true,
+      "cluster_labels_nearest_centroids": true,
+      "cluster_selection_respects_gates": true,
+      "finite_projection": true,
+      "full_pca_reconstruction": true,
+      "orthonormal_pca_axes": true,
+      "pca_diagnostic_bounds": true,
+      "pca_variance_reconciles": true,
+      "projection_does_not_expand_distances": true,
+      "resamples_preserve_whole_identities": true,
+      "unaccepted_role_has_no_labels": true,
+      "weighted_distance_matches_knn": true
+    },
+    "CM": {
+      "bounded_heldout_agreement": true,
+      "cluster_counts_reconcile": true,
+      "cluster_labels_nearest_centroids": true,
+      "cluster_selection_respects_gates": true,
+      "finite_projection": true,
+      "full_pca_reconstruction": true,
+      "orthonormal_pca_axes": true,
+      "pca_diagnostic_bounds": true,
+      "pca_variance_reconciles": true,
+      "projection_does_not_expand_distances": true,
+      "resamples_preserve_whole_identities": true,
+      "unaccepted_role_has_no_labels": true,
+      "weighted_distance_matches_knn": true
+    },
+    "DM": {
+      "bounded_heldout_agreement": true,
+      "cluster_counts_reconcile": true,
+      "cluster_labels_nearest_centroids": true,
+      "cluster_selection_respects_gates": true,
+      "finite_projection": true,
+      "full_pca_reconstruction": true,
+      "orthonormal_pca_axes": true,
+      "pca_diagnostic_bounds": true,
+      "pca_variance_reconciles": true,
+      "projection_does_not_expand_distances": true,
+      "resamples_preserve_whole_identities": true,
+      "unaccepted_role_has_no_labels": true,
+      "weighted_distance_matches_knn": true
+    },
+    "FB": {
+      "bounded_heldout_agreement": true,
+      "cluster_counts_reconcile": true,
+      "cluster_labels_nearest_centroids": true,
+      "cluster_selection_respects_gates": true,
+      "finite_projection": true,
+      "full_pca_reconstruction": true,
+      "orthonormal_pca_axes": true,
+      "pca_diagnostic_bounds": true,
+      "pca_variance_reconciles": true,
+      "projection_does_not_expand_distances": true,
+      "resamples_preserve_whole_identities": true,
+      "unaccepted_role_has_no_labels": true,
+      "weighted_distance_matches_knn": true
+    },
+    "ST": {
+      "bounded_heldout_agreement": true,
+      "cluster_counts_reconcile": true,
+      "cluster_labels_nearest_centroids": true,
+      "cluster_selection_respects_gates": true,
+      "finite_projection": true,
+      "full_pca_reconstruction": true,
+      "orthonormal_pca_axes": true,
+      "pca_diagnostic_bounds": true,
+      "pca_variance_reconciles": true,
+      "projection_does_not_expand_distances": true,
+      "resamples_preserve_whole_identities": true,
+      "unaccepted_role_has_no_labels": true,
+      "weighted_distance_matches_knn": true
+    },
+    "W": {
+      "bounded_heldout_agreement": true,
+      "cluster_counts_reconcile": true,
+      "cluster_labels_nearest_centroids": true,
+      "cluster_selection_respects_gates": true,
+      "finite_projection": true,
+      "full_pca_reconstruction": true,
+      "orthonormal_pca_axes": true,
+      "pca_diagnostic_bounds": true,
+      "pca_variance_reconciles": true,
+      "projection_does_not_expand_distances": true,
+      "resamples_preserve_whole_identities": true,
+      "unaccepted_role_has_no_labels": true,
+      "weighted_distance_matches_knn": true
+    }
+  },
+  "roles": {
+    "CB": {
+      "archetypes": [],
+      "candidate_evaluations": [
+        {
+          "accepted": false,
+          "cluster_distinct_identities": [
+            44,
+            51
+          ],
+          "cluster_profiles": [
+            47,
+            59
+          ],
+          "heldout_profile_agreement": 0.9698340874811463,
+          "heldout_profile_predictions": 663,
+          "inertia": 38.349285600307226,
+          "k": 2,
+          "median_resample_ari": 0.8711573402848831,
+          "p10_resample_ari": 0.7843566543312731,
+          "reasons": [
+            "silhouette"
+          ],
+          "silhouette": 0.2271357546762379,
+          "valid_resamples": 30
+        },
+        {
+          "accepted": false,
+          "cluster_distinct_identities": [
+            26,
+            38,
+            31
+          ],
+          "cluster_profiles": [
+            26,
+            44,
+            36
+          ],
+          "heldout_profile_agreement": 0.8702865761689291,
+          "heldout_profile_predictions": 663,
+          "inertia": 33.04038476063384,
+          "k": 3,
+          "median_resample_ari": 0.7595921123579035,
+          "p10_resample_ari": 0.27396273712618535,
+          "reasons": [
+            "silhouette",
+            "p10_resample_ari"
+          ],
+          "silhouette": 0.1766274540585165,
+          "valid_resamples": 30
+        },
+        {
+          "accepted": false,
+          "cluster_distinct_identities": [
+            26,
+            31,
+            21,
+            23
+          ],
+          "cluster_profiles": [
+            26,
+            32,
+            23,
+            25
+          ],
+          "heldout_profile_agreement": 0.7918552036199095,
+          "heldout_profile_predictions": 663,
+          "inertia": 29.399050984591486,
+          "k": 4,
+          "median_resample_ari": 0.5834950030585762,
+          "p10_resample_ari": 0.40225870099908134,
+          "reasons": [
+            "silhouette",
+            "median_resample_ari"
+          ],
+          "silhouette": 0.1748236477397627,
+          "valid_resamples": 30
+        },
+        {
+          "accepted": false,
+          "cluster_distinct_identities": [
+            22,
+            17,
+            23,
+            20,
+            18
+          ],
+          "cluster_profiles": [
+            22,
+            17,
+            25,
+            22,
+            20
+          ],
+          "heldout_profile_agreement": 0.6591251885369532,
+          "heldout_profile_predictions": 663,
+          "inertia": 26.776316934824784,
+          "k": 5,
+          "median_resample_ari": 0.4724655411207193,
+          "p10_resample_ari": 0.2563783526294592,
+          "reasons": [
+            "silhouette",
+            "median_resample_ari",
+            "p10_resample_ari"
+          ],
+          "silhouette": 0.1732794038429931,
+          "valid_resamples": 30
+        }
+      ],
+      "cluster_status": "no_candidate_passed",
+      "distinct_player_ids": 93,
+      "features": [
+        "open_passes_per90",
+        "clearances_per90",
+        "progressive_passes_per90",
+        "progressive_carry_share",
+        "long_pass_share",
+        "interceptions_per90",
+        "final_third_passes_per90",
+        "progressive_carries_per90"
+      ],
+      "pca": {
+        "distinct_top5_recall_mean": 0.35849057,
+        "map_warning": "Visual projection only. Exact neighbours always use all weighted style dimensions.",
+        "pairwise_distance_spearman": 0.80588755,
+        "reference_pairs": 5552,
+        "relative_distance_stress": 0.33392562,
+        "subspace_overlap_median": 0.96644725,
+        "subspace_overlap_p10": 0.89681794,
+        "variance_2d": 0.58785033,
+        "variance_ratio": [
+          0.4136733,
+          0.17417703,
+          0.14648185,
+          0.11425394,
+          0.08335515,
+          0.04759687,
+          0.01766345,
+          0.00279841
+        ]
+      },
+      "profiles": 106,
+      "selected_k": null
+    },
+    "CM": {
+      "archetypes": [],
+      "candidate_evaluations": [],
+      "cluster_status": "insufficient_identities",
+      "distinct_player_ids": 16,
+      "features": [
+        "open_passes_per90",
+        "progressive_passes_per90",
+        "progressive_carries_per90",
+        "pressures_per90"
+      ],
+      "pca": {
+        "distinct_top5_recall_mean": 0.8875,
+        "map_warning": "Visual projection only. Exact neighbours always use all weighted style dimensions.",
+        "pairwise_distance_spearman": 0.97417182,
+        "reference_pairs": 120,
+        "relative_distance_stress": 0.11155847,
+        "subspace_overlap_median": 0.98868053,
+        "subspace_overlap_p10": 0.96746237,
+        "variance_2d": 0.88571932,
+        "variance_ratio": [
+          0.59326157,
+          0.29245775,
+          0.07147223,
+          0.04280845
+        ]
+      },
+      "profiles": 16,
+      "selected_k": null
+    },
+    "DM": {
+      "archetypes": [],
+      "candidate_evaluations": [
+        {
+          "accepted": false,
+          "cluster_distinct_identities": [
+            17,
+            26
+          ],
+          "cluster_profiles": [
+            17,
+            29
+          ],
+          "heldout_profile_agreement": 0.7730496453900709,
+          "heldout_profile_predictions": 282,
+          "inertia": 22.222655332121487,
+          "k": 2,
+          "median_resample_ari": 0.3569040676921553,
+          "p10_resample_ari": 0.13058249826843876,
+          "reasons": [
+            "silhouette",
+            "median_resample_ari",
+            "p10_resample_ari"
+          ],
+          "silhouette": 0.1945801822403604,
+          "valid_resamples": 30
+        },
+        {
+          "accepted": false,
+          "cluster_distinct_identities": [
+            10,
+            18,
+            18
+          ],
+          "cluster_profiles": [
+            10,
+            18,
+            18
+          ],
+          "heldout_profile_agreement": 0.6560283687943262,
+          "heldout_profile_predictions": 282,
+          "inertia": 18.515637084510722,
+          "k": 3,
+          "median_resample_ari": 0.325698415350546,
+          "p10_resample_ari": 0.19948565922292633,
+          "reasons": [
+            "silhouette",
+            "median_resample_ari",
+            "p10_resample_ari"
+          ],
+          "silhouette": 0.16320271386313637,
+          "valid_resamples": 30
+        },
+        {
+          "accepted": false,
+          "cluster_distinct_identities": [
+            3,
+            16,
+            5,
+            21
+          ],
+          "cluster_profiles": [
+            3,
+            16,
+            5,
+            22
+          ],
+          "heldout_profile_agreement": 0.6825396825396826,
+          "heldout_profile_predictions": 252,
+          "inertia": 16.189957197410585,
+          "k": 4,
+          "median_resample_ari": 0.395012305309725,
+          "p10_resample_ari": 0.2970134698566777,
+          "reasons": [
+            "minimum_cluster_profiles",
+            "minimum_distinct_identities_per_cluster",
+            "silhouette",
+            "median_resample_ari",
+            "p10_resample_ari"
+          ],
+          "silhouette": 0.19867695126856205,
+          "valid_resamples": 27
+        },
+        {
+          "accepted": false,
+          "cluster_distinct_identities": [
+            4,
+            11,
+            7,
+            19,
+            4
+          ],
+          "cluster_profiles": [
+            4,
+            11,
+            7,
+            20,
+            4
+          ],
+          "heldout_profile_agreement": 0.6598360655737705,
+          "heldout_profile_predictions": 244,
+          "inertia": 13.817697197726037,
+          "k": 5,
+          "median_resample_ari": 0.4767264189831223,
+          "p10_resample_ari": 0.2497596604957724,
+          "reasons": [
+            "minimum_cluster_profiles",
+            "minimum_distinct_identities_per_cluster",
+            "silhouette",
+            "median_resample_ari",
+            "p10_resample_ari"
+          ],
+          "silhouette": 0.1996319360597064,
+          "valid_resamples": 26
+        }
+      ],
+      "cluster_status": "no_candidate_passed",
+      "distinct_player_ids": 43,
+      "features": [
+        "open_passes_per90",
+        "recoveries_per90",
+        "progressive_passes_per90",
+        "progressive_carry_share",
+        "long_pass_share",
+        "interceptions_per90",
+        "progressive_carries_per90"
+      ],
+      "pca": {
+        "distinct_top5_recall_mean": 0.43478261,
+        "map_warning": "Visual projection only. Exact neighbours always use all weighted style dimensions.",
+        "pairwise_distance_spearman": 0.7690107,
+        "reference_pairs": 1032,
+        "relative_distance_stress": 0.35781155,
+        "subspace_overlap_median": 0.92975232,
+        "subspace_overlap_p10": 0.7831185,
+        "variance_2d": 0.5516621,
+        "variance_ratio": [
+          0.28910087,
+          0.26256123,
+          0.2035829,
+          0.13647366,
+          0.06844273,
+          0.03603866,
+          0.00379995
+        ]
+      },
+      "profiles": 46,
+      "selected_k": null
+    },
+    "FB": {
+      "archetypes": [],
+      "candidate_evaluations": [
+        {
+          "accepted": false,
+          "cluster_distinct_identities": [
+            38,
+            31
+          ],
+          "cluster_profiles": [
+            40,
+            35
+          ],
+          "heldout_profile_agreement": 0.941304347826087,
+          "heldout_profile_predictions": 460,
+          "inertia": 25.298554513794656,
+          "k": 2,
+          "median_resample_ari": 0.8212447031584466,
+          "p10_resample_ari": 0.45517581675583024,
+          "reasons": [
+            "silhouette"
+          ],
+          "silhouette": 0.2313690562055941,
+          "valid_resamples": 30
+        },
+        {
+          "accepted": false,
+          "cluster_distinct_identities": [
+            27,
+            32,
+            11
+          ],
+          "cluster_profiles": [
+            28,
+            35,
+            12
+          ],
+          "heldout_profile_agreement": 0.9217391304347826,
+          "heldout_profile_predictions": 460,
+          "inertia": 21.146011905511305,
+          "k": 3,
+          "median_resample_ari": 0.9172585659711937,
+          "p10_resample_ari": 0.5119649941419899,
+          "reasons": [
+            "silhouette"
+          ],
+          "silhouette": 0.22661374893887584,
+          "valid_resamples": 30
+        },
+        {
+          "accepted": false,
+          "cluster_distinct_identities": [
+            20,
+            25,
+            15,
+            11
+          ],
+          "cluster_profiles": [
+            21,
+            26,
+            16,
+            12
+          ],
+          "heldout_profile_agreement": 0.8782608695652174,
+          "heldout_profile_predictions": 460,
+          "inertia": 18.454205385032473,
+          "k": 4,
+          "median_resample_ari": 0.8985577647038752,
+          "p10_resample_ari": 0.44652627002113066,
+          "reasons": [
+            "silhouette"
+          ],
+          "silhouette": 0.19915341195054453,
+          "valid_resamples": 30
+        },
+        {
+          "accepted": false,
+          "cluster_distinct_identities": [
+            14,
+            13,
+            20,
+            13,
+            11
+          ],
+          "cluster_profiles": [
+            15,
+            13,
+            21,
+            14,
+            12
+          ],
+          "heldout_profile_agreement": 0.8434782608695652,
+          "heldout_profile_predictions": 460,
+          "inertia": 16.39918644652225,
+          "k": 5,
+          "median_resample_ari": 0.8217258502909288,
+          "p10_resample_ari": 0.5052671534596598,
+          "reasons": [
+            "silhouette"
+          ],
+          "silhouette": 0.19430508645756653,
+          "valid_resamples": 30
+        }
+      ],
+      "cluster_status": "no_candidate_passed",
+      "distinct_player_ids": 68,
+      "features": [
+        "progressive_passes_per90",
+        "cross_share",
+        "tackles_per90",
+        "progressive_carries_per90",
+        "open_passes_per90",
+        "final_third_passes_per90",
+        "shot_assists_per90",
+        "interceptions_per90"
+      ],
+      "pca": {
+        "distinct_top5_recall_mean": 0.424,
+        "map_warning": "Visual projection only. Exact neighbours always use all weighted style dimensions.",
+        "pairwise_distance_spearman": 0.83874295,
+        "reference_pairs": 2768,
+        "relative_distance_stress": 0.32540408,
+        "subspace_overlap_median": 0.93077161,
+        "subspace_overlap_p10": 0.70948279,
+        "variance_2d": 0.58690529,
+        "variance_ratio": [
+          0.40352536,
+          0.18337992,
+          0.16444987,
+          0.08699268,
+          0.06567515,
+          0.04360208,
+          0.02989023,
+          0.0224847
+        ]
+      },
+      "profiles": 75,
+      "selected_k": null
+    },
+    "ST": {
+      "archetypes": [],
+      "candidate_evaluations": [
+        {
+          "accepted": false,
+          "cluster_distinct_identities": [
+            17,
+            10
+          ],
+          "cluster_profiles": [
+            18,
+            12
+          ],
+          "heldout_profile_agreement": 0.8632075471698113,
+          "heldout_profile_predictions": 212,
+          "inertia": 11.54534523630873,
+          "k": 2,
+          "median_resample_ari": 0.9333407311118861,
+          "p10_resample_ari": 0.25910057443904916,
+          "reasons": [
+            "silhouette",
+            "p10_resample_ari"
+          ],
+          "silhouette": 0.23435919482945353,
+          "valid_resamples": 30
+        },
+        {
+          "accepted": false,
+          "cluster_distinct_identities": [
+            16,
+            6,
+            6
+          ],
+          "cluster_profiles": [
+            17,
+            7,
+            6
+          ],
+          "heldout_profile_agreement": 0.891566265060241,
+          "heldout_profile_predictions": 166,
+          "inertia": 8.975554607900413,
+          "k": 3,
+          "median_resample_ari": 0.7872269084966845,
+          "p10_resample_ari": 0.4563365531133853,
+          "reasons": [
+            "silhouette"
+          ],
+          "silhouette": 0.23965572982461186,
+          "valid_resamples": 24
+        },
+        {
+          "accepted": false,
+          "cluster_distinct_identities": [
+            10,
+            8,
+            3,
+            6
+          ],
+          "cluster_profiles": [
+            11,
+            9,
+            3,
+            7
+          ],
+          "heldout_profile_agreement": 0.6666666666666666,
+          "heldout_profile_predictions": 72,
+          "inertia": 7.825341525782898,
+          "k": 4,
+          "median_resample_ari": 0.4328626028717514,
+          "p10_resample_ari": 0.3085050994002408,
+          "reasons": [
+            "minimum_cluster_profiles",
+            "minimum_distinct_identities_per_cluster",
+            "silhouette",
+            "median_resample_ari",
+            "p10_resample_ari",
+            "valid_resamples"
+          ],
+          "silhouette": 0.18086105084450682,
+          "valid_resamples": 10
+        },
+        {
+          "accepted": false,
+          "cluster_distinct_identities": [
+            3,
+            8,
+            7,
+            7,
+            2
+          ],
+          "cluster_profiles": [
+            3,
+            9,
+            7,
+            8,
+            3
+          ],
+          "heldout_profile_agreement": null,
+          "heldout_profile_predictions": 0,
+          "inertia": 6.7838320037418764,
+          "k": 5,
+          "median_resample_ari": null,
+          "p10_resample_ari": null,
+          "reasons": [
+            "minimum_cluster_profiles",
+            "minimum_distinct_identities_per_cluster",
+            "silhouette",
+            "median_resample_ari",
+            "p10_resample_ari",
+            "valid_resamples"
+          ],
+          "silhouette": 0.1646698134779849,
+          "valid_resamples": 0
+        }
+      ],
+      "cluster_status": "no_candidate_passed",
+      "distinct_player_ids": 26,
+      "features": [
+        "nonpenalty_shots_per90",
+        "open_passes_per90",
+        "box_entry_carries_per90",
+        "pressures_per90",
+        "shot_assists_per90",
+        "progressive_passes_per90",
+        "dribbles_per90"
+      ],
+      "pca": {
+        "distinct_top5_recall_mean": 0.64,
+        "map_warning": "Visual projection only. Exact neighbours always use all weighted style dimensions.",
+        "pairwise_distance_spearman": 0.88175971,
+        "reference_pairs": 431,
+        "relative_distance_stress": 0.3082263,
+        "subspace_overlap_median": 0.96570052,
+        "subspace_overlap_p10": 0.92318216,
+        "variance_2d": 0.60982983,
+        "variance_ratio": [
+          0.33961682,
+          0.27021301,
+          0.14144155,
+          0.09221418,
+          0.0763983,
+          0.04950565,
+          0.03061049
+        ]
+      },
+      "profiles": 30,
+      "selected_k": null
+    },
+    "W": {
+      "archetypes": [],
+      "candidate_evaluations": [
+        {
+          "accepted": false,
+          "cluster_distinct_identities": [
+            9,
+            22
+          ],
+          "cluster_profiles": [
+            9,
+            23
+          ],
+          "heldout_profile_agreement": 0.8743455497382199,
+          "heldout_profile_predictions": 191,
+          "inertia": 11.769255223585645,
+          "k": 2,
+          "median_resample_ari": 1.0,
+          "p10_resample_ari": 0.06355433503334641,
+          "reasons": [
+            "silhouette",
+            "p10_resample_ari"
+          ],
+          "silhouette": 0.24313141601437943,
+          "valid_resamples": 30
+        },
+        {
+          "accepted": false,
+          "cluster_distinct_identities": [
+            11,
+            9,
+            11
+          ],
+          "cluster_profiles": [
+            11,
+            9,
+            12
+          ],
+          "heldout_profile_agreement": 0.9685863874345549,
+          "heldout_profile_predictions": 191,
+          "inertia": 8.99137993582929,
+          "k": 3,
+          "median_resample_ari": 1.0,
+          "p10_resample_ari": 0.7211435253175001,
+          "reasons": [
+            "silhouette"
+          ],
+          "silhouette": 0.22838498414951144,
+          "valid_resamples": 30
+        },
+        {
+          "accepted": false,
+          "cluster_distinct_identities": [
+            6,
+            10,
+            3,
+            11
+          ],
+          "cluster_profiles": [
+            6,
+            11,
+            3,
+            12
+          ],
+          "heldout_profile_agreement": 0.8616352201257862,
+          "heldout_profile_predictions": 159,
+          "inertia": 7.738363247763347,
+          "k": 4,
+          "median_resample_ari": 0.7571059431524548,
+          "p10_resample_ari": 0.6291728770400036,
+          "reasons": [
+            "minimum_cluster_profiles",
+            "minimum_distinct_identities_per_cluster",
+            "silhouette"
+          ],
+          "silhouette": 0.2295657403154971,
+          "valid_resamples": 25
+        },
+        {
+          "accepted": false,
+          "cluster_distinct_identities": [
+            4,
+            5,
+            9,
+            3,
+            10
+          ],
+          "cluster_profiles": [
+            4,
+            5,
+            9,
+            3,
+            11
+          ],
+          "heldout_profile_agreement": 0.7073170731707317,
+          "heldout_profile_predictions": 82,
+          "inertia": 6.7708160113489555,
+          "k": 5,
+          "median_resample_ari": 0.6166103791085954,
+          "p10_resample_ari": 0.4672098730881341,
+          "reasons": [
+            "minimum_cluster_profiles",
+            "minimum_distinct_identities_per_cluster",
+            "silhouette",
+            "median_resample_ari",
+            "valid_resamples"
+          ],
+          "silhouette": 0.21719910119434863,
+          "valid_resamples": 13
+        }
+      ],
+      "cluster_status": "no_candidate_passed",
+      "distinct_player_ids": 30,
+      "features": [
+        "dribbles_per90",
+        "cross_share",
+        "nonpenalty_shots_per90",
+        "pressures_per90",
+        "open_passes_per90",
+        "progressive_carries_per90",
+        "shot_assists_per90",
+        "recoveries_per90"
+      ],
+      "pca": {
+        "distinct_top5_recall_mean": 0.6125,
+        "map_warning": "Visual projection only. Exact neighbours always use all weighted style dimensions.",
+        "pairwise_distance_spearman": 0.86135605,
+        "reference_pairs": 494,
+        "relative_distance_stress": 0.30021128,
+        "subspace_overlap_median": 0.96756079,
+        "subspace_overlap_p10": 0.89541875,
+        "variance_2d": 0.63583444,
+        "variance_ratio": [
+          0.40636164,
+          0.2294728,
+          0.15344385,
+          0.08772594,
+          0.05572418,
+          0.03856633,
+          0.01877254,
+          0.00993272
+        ]
+      },
+      "profiles": 32,
+      "selected_k": null
+    }
+  },
+  "scope": "Computational and internal stability evidence only; not validated tactical roles or predictions.",
+  "source_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+  "status": "PASS",
+  "total_checks": 81,
+  "version": "0.4.0"
+}

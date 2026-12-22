@@ -1,10 +1,37 @@
 # Player Similarity Engine · Lab 09
 
-Proyecto personal de Football Intelligence para explorar jugadores con estilos estadísticos similares. **Fases 1, 2 y 3 completadas y ejecutadas: capa de datos, representación estadística y búsqueda KNN explicable por rol.** Todavía no hay clustering, PCA, validación futbolística ni interfaz interactiva.
+Proyecto personal de Football Intelligence para explorar jugadores con estilos estadísticos similares. **Fases 1–4 completadas y ejecutadas: desde datos auditables hasta KNN explicable, PCA y análisis exploratorio de arquetipos.** La vista PCA local está disponible; quedan pendientes la validación futbolística y el dashboard público.
 
 [English](README.md) · [Metodología técnica](docs/methodology.md) · [Auditoría real](snapshot/quality_report.json) · [Pruebas](snapshot/test_results.txt)
 
 ![StatsBomb source attribution](assets/statsbomb-logo-compact.png)
+
+## Fase 4 — PCA y análisis de arquetipos
+
+[Metodología](docs/archetypes_pca.md) · [Auditoría agregada](snapshot/phase4/archetype_audit.json) · [Pruebas](snapshot/phase4/test_results.txt)
+
+Se aplica PCA por rol sobre la misma geometría ponderada que KNN; los filtros del explorador local bilingüe no recalculan los ejes. Se someten 20 propuestas K-means (k=2 a 5, cinco roles) a criterios de tamaño, separación (silhouette >=0,25) y estabilidad mediante 30 submuestras agrupadas por identidad. Los 16 centrocampistas CM no alcanzan el mínimo de 25 identidades para intentar clustering.
+
+**81/81 comprobaciones computacionales y 49/49 pruebas automatizadas acumuladas superadas. Ninguna propuesta supera todos los criterios de aceptación.** No se asignan arquetipos a los jugadores. No se han reducido los umbrales a posteriori.
+
+| Rol | Varianza explicada en 2D | Recuperación media top 5 en 2D |
+|---|---:|---:|
+| CB | 58,8% | 35,8% |
+| FB | 58,7% | 42,4% |
+| DM | 55,2% | 43,5% |
+| CM | 88,6% | 88,8% |
+| W | 63,6% | 61,3% |
+| ST | 61,0% | 64,0% |
+
+No representan exactitud predictiva. El ranking sigue usando todas las dimensiones.
+
+```bash
+python -m pip install -r requirements-phase4.txt
+python -m pse.archetypes --phase2 output/phase2 --out output/phase4
+python -m pse.pca_view --phase4 output/phase4 --out output/phase4/pca_explorer.html
+```
+
+Abre el HTML generado en local. Las proyecciones individuales, los modelos ajustados y la vista permanecen privados.
 
 ## Fase 3 — motor de similitud explicable
 
@@ -66,10 +93,10 @@ python -m pse.build --world-cup ../football-data-platform/data/raw/world-cup --e
 python -m unittest discover -s tests -v
 ```
 
-Las instrucciones completas, incluida la prueba con cachés reales, están en [README.md](README.md). Python 3.11+; sin dependencias externas para esta fase. Los CSV y los datos originales permanecen en local. El código y la evidencia agregada se publican en GitHub.
+Las instrucciones completas, incluida la prueba con cachés reales, están en [README.md](README.md). Python 3.11+; las fases 1–3 no necesitan dependencias externas. La fase 4 utiliza dependencias opcionales fijadas en `requirements-phase4.txt`. Los CSV y los datos originales permanecen en local. El código y la evidencia agregada se publican en GitHub.
 
 ## Próxima fase
 
-Abordar clustering, PCA y validación de estabilidad. Después, construir una interfaz bilingüe que permita explorar vecinos y comparar perfiles. El sistema será experimental, no una recomendación automática de fichaje.
+Evaluar estabilidad de similitudes por partido y exposición, comparación entre torneos y validación cualitativa. Después, construir una interfaz bilingüe pública que permita explorar vecinos y comparar perfiles, respetando las condiciones de la fuente. El sistema será experimental, no una recomendación automática de fichaje.
 
 Fuente: [StatsBomb Open Data](https://github.com/hudl/open-data). No hay conexión ni afiliación con clubes o proveedores. La licencia MIT se aplica al código propio; los datos y marcas de terceros conservan sus condiciones.

@@ -1,2 +1,2 @@
-"""Player Similarity Engine — historical features, style preparation and retrieval."""
-__version__ = "0.3.0"
+"""Player Similarity Engine — historical features, retrieval and exploratory PCA."""
+__version__ = "0.4.0"

@@ -1,13 +1,40 @@
 # Player Similarity Engine
 
-**Lab 09 · Football Intelligence — Phase 3: explainable role-specific nearest-neighbour retrieval.**  
+**Lab 09 · Football Intelligence — Phase 4: weighted PCA and conservative exploratory archetype analysis.**  
 Independent educational portfolio project by Joaquín Ferraro Gutiérrez.
 
 [Español](README_ES.md) · [Feature definitions and methodology](docs/methodology.md) · [Real-data quality evidence](snapshot/quality_report.json) · [Test log](snapshot/test_results.txt)
 
-The objective is to retrieve comparable footballers by their observed playing profile, not to predict quality, identify guaranteed transfers or rank players across positions. This release adds exact, explainable same-role KNN retrieval on the frozen style representation. **Clustering, PCA, football-validity assessment and the web dashboard are not yet implemented.**
+The objective is to retrieve comparable footballers by their observed playing profile, not to predict quality, identify guaranteed transfers or rank players across positions. This release adds role-specific weighted PCA and a guarded K-means analysis to the exact, explainable KNN engine. **A private PCA preview is available; football-validity assessment and the public dashboard remain pending.**
 
 ![StatsBomb source attribution](assets/statsbomb-logo-compact.png)
+
+## Phase 4 — implemented and executed
+
+[Methodology and acceptance policy](docs/archetypes_pca.md) · [Aggregate audit](snapshot/phase4/archetype_audit.json) · [Test log](snapshot/phase4/test_results.txt)
+
+Role-specific PCA uses the same weighted geometry as exact KNN. The private bilingual HTML explorer shows fixed coordinates, filters and a visible warning that 2D is not exact search. K-means tested k=2–5 in five roles, with a conservative minimum cohort of 25 distinct player identities, minimum group sizes, silhouette >=0.25, and 30 identity-grouped subsamples testing stability. The 16-player CM cohort was not clustered.
+
+**81/81 computational checks and 49/49 cumulative automated tests passed; zero of the 20 tested candidate clusterings passed the complete acceptance policy.** No player has been assigned an accepted archetype. The result is deliberately retained rather than lowering the thresholds retrospectively.
+
+| Role | PCA variance in 2D | Mean top-5 distinct-neighbour recall in 2D |
+|---|---:|---:|
+| CB | 58.8% | 35.8% |
+| FB | 58.7% | 42.4% |
+| DM | 55.2% | 43.5% |
+| CM | 88.6% | 88.8% |
+| W | 63.6% | 61.3% |
+| ST | 61.0% | 64.0% |
+
+These are projection diagnostics, not predictive accuracy. Use full-dimensional KNN for ranking.
+
+```bash
+python -m pip install -r requirements-phase4.txt
+python -m pse.archetypes --phase2 output/phase2 --out output/phase4
+python -m pse.pca_view --phase4 output/phase4 --out output/phase4/pca_explorer.html
+```
+
+Open the generated HTML locally. Do not commit the individual projections, fitted models or preview. Code and aggregate evidence only.
 
 ## Phase 3 — implemented and executed
 
@@ -96,7 +123,7 @@ flowchart LR
  E --> F[Player-tournament-role mart]
  F --> G{25 quality checks}
  G -->|Pass| H[Private features and public quality evidence]
- H -.-> I[Future KNN / clustering / PCA]
+ H --> I[Exact KNN / weighted PCA / guarded clustering]
 ```
 
 - Verify manifest revision, file sizes and SHA-256, fixture/team coverage, event uniqueness and baseline match/shot/pass counts.
@@ -107,7 +134,7 @@ flowchart LR
 
 ## Reproduce locally
 
-Python 3.11+ (validated on Python 3.12); standard library only. The source caches are external, never committed here. If you already built Football Data Platform, use its existing raw directories. Otherwise clone that companion repository, then acquire its pinned sources. For example, from the Football Data Platform repository:
+Python 3.11+ (validated on Python 3.12); phases 1–3 are standard library only. Phase 4 uses optional pinned dependencies in `requirements-phase4.txt`. The source caches are external, never committed here. If you already built Football Data Platform, use its existing raw directories. Otherwise clone that companion repository, then acquire its pinned sources. For example, from the Football Data Platform repository:
 
 ```bash
 python -m fdp fetch --raw data/raw/world-cup
@@ -148,7 +175,7 @@ Unit tests require no source data; CI runs these by default. The integration tes
 1. Auditable historical source, time exposure, role-specific feature store — **implemented and executed**.
 2. Role-specific feature selection, missingness and robust normalisation, style vs performance separation — **implemented and executed**.
 3. Nearest-neighbour engine, distance decomposition, exclusion of the query player's other profiles — **implemented and executed**.
-4. Clustering and PCA for exploration; cohort and stability diagnostics.
+4. Clustering and PCA for exploration; identity resampling and projection diagnostics — **implemented and executed (no clustering candidate accepted)**.
 5. Validation against historical examples and robustness to match/role exposure.
 6. Bilingual standalone application and portfolio integration, subject to data rights and validation.
 

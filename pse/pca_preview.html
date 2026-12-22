@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Player Similarity Engine | PCA Explorer</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1518;--panel:#122326;--border:#294347;--muted:#9bb2b4;--text:#eaf1f1;--lime:#c0ed78;--cyan:#66c5cb}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}main{max-width:1220px;margin:auto;padding:36px 24px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}h1{font-size:clamp(28px,5vw,43px);line-height:1.08;letter-spacing:-.05em;margin:8px 0 10px}h2{font-size:18px;margin:0 0 12px}.eyebrow{font-size:11px;letter-spacing:.14em;color:var(--lime);font-weight:750}.muted{color:var(--muted)}button,select,input{font:inherit;border:1px solid var(--border);border-radius:8px;color:var(--text);background:var(--bg);padding:10px 12px;min-width:0}button{cursor:pointer;color:var(--lime)}button:hover{border-color:var(--lime)}button:focus-visible,select:focus-visible,input:focus-visible,tr:focus-visible{outline:2px solid var(--lime);outline-offset:3px}.controls{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:12px;margin:24px 0 16px}.controls label{display:grid;gap:6px;color:var(--muted);font-size:12px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.metric,.panel{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:17px}.metric strong{display:block;color:var(--lime);font-size:28px;letter-spacing:-.04em}.metric span{color:var(--muted);font-size:12px}.workspace{display:grid;grid-template-columns:2fr 1fr;gap:16px}.plot-wrap{position:relative}canvas{width:100%;height:420px;display:block;cursor:crosshair}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.detail{min-height:180px;overflow-wrap:anywhere}.detail strong{font-size:20px;line-height:1.2}.detail p{margin:8px 0}.notice{font-size:13px;color:var(--muted);margin:14px 0 0}.tablebox{max-height:300px;overflow:auto;margin-top:12px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 5px;border-bottom:1px solid var(--border)}th{position:sticky;top:0;background:var(--panel);color:var(--muted)}tbody tr{cursor:pointer}tbody tr:hover,tbody tr[aria-selected="true"]{background:#263e36}footer{margin-top:20px;color:var(--muted);font-size:12px}a{color:var(--lime)}@media(max-width:800px){.workspace{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.controls label:last-child{grid-column:span 2}canvas{height:340px}main{padding:24px 14px}.metric strong{font-size:21px}}@media(max-width:450px){.metrics{grid-template-columns:1fr}.metric{padding:12px}.metric strong{display:inline;margin-right:8px}}
+</style></head>
+<body><main>
+<header><div><div class="eyebrow">FOOTBALL INTELLIGENCE / LAB 09</div><h1>Player Similarity Engine</h1><div class="muted" id="subtitle"></div></div><button id="lang" aria-label="Change language">EN</button></header>
+<section class="controls"><label><span id="roleLabel"></span><select id="role"></select></label><label><span id="tournamentLabel"></span><select id="tournament"><option value="all"></option><option value="world-cup">FIFA World Cup 2022</option><option value="euro-2024">UEFA Euro 2024</option></select></label><label><span id="searchLabel"></span><input id="search" type="search" autocomplete="off"></label></section>
+<div class="metrics"><div class="metric"><strong id="population"></strong><span id="populationLabel"></span></div><div class="metric"><strong id="variance"></strong><span id="varianceLabel"></span></div><div class="metric"><strong id="recall"></strong><span id="recallLabel"></span></div></div>
+<section class="workspace"><div class="panel"><h2 id="mapTitle"></h2><div class="plot-wrap"><canvas id="plot" role="img" aria-label="Interactive PCA scatterplot, corresponding player table follows"></canvas></div><div class="legend"><span><i class="dot" style="background:var(--lime)"></i>FIFA World Cup 2022</span><span><i class="dot" style="background:var(--cyan)"></i>UEFA Euro 2024</span></div><p class="notice" id="projectionNote"></p></div>
+<div class="panel"><h2 id="selectedTitle"></h2><div class="detail" id="detail" aria-live="polite"></div><p class="notice" id="clusterNote"></p><h2 id="listTitle" style="margin-top:18px"></h2><div class="tablebox"><table><thead><tr><th id="playerHeader"></th><th id="teamHeader"></th></tr></thead><tbody id="players"></tbody></table></div></div></section>
+<footer id="footer"></footer></main>
+<script id="data" type="application/json">__PSE_DATA__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("data").textContent), $=id=>document.getElementById(id);
+const ES={subtitle:"Exploración PCA · Vista local privada · Datos históricos",roleLabel:"Rol",tournamentLabel:"Torneo",searchLabel:"Buscar jugador o selección",populationLabel:"Perfiles visibles",varianceLabel:"Varianza explicada por PC1 + PC2",recallLabel:"Recuperación media top 5 en 2D",mapTitle:"Mapa de perfiles",projectionNote:"La proyección reduce dimensiones y deforma distancias. El ranking KNN exacto utiliza todas las métricas ponderadas del rol.",selectedTitle:"Perfil seleccionado",listTitle:"Jugadores",playerHeader:"Jugador",teamHeader:"Selección",footer:"Fuente: StatsBomb Open Data · Mundial 2022 y Eurocopa 2024 · Prototipo educativo privado.",all:"Todos",search:"Nombre o selección",empty:"Selecciona un punto o una fila para consultar el perfil.",noResults:"Sin perfiles con estos filtros.",notAccepted:"No se acepta ningún arquetipo: los candidatos no superan los criterios de separación y estabilidad.",small:"Muestra insuficiente para intentar clustering; PCA únicamente.",accepted:"Agrupaciones exploratorias, no roles tácticos validados.",minutes:"Minutos reconstruidos",cluster:"Grupo exploratorio",noCluster:"Sin grupo aceptado"};
+const EN={subtitle:"PCA exploration · Private local preview · Historical data",roleLabel:"Role",tournamentLabel:"Tournament",searchLabel:"Search player or national team",populationLabel:"Visible profiles",varianceLabel:"Variance explained by PC1 + PC2",recallLabel:"Mean top-5 recall in 2D",mapTitle:"Profile map",projectionNote:"Projection compresses dimensions and distorts distances. Exact KNN ranking uses all weighted role features.",selectedTitle:"Selected profile",listTitle:"Players",playerHeader:"Player",teamHeader:"National team",footer:"Source: StatsBomb Open Data · World Cup 2022 and Euro 2024 · Private educational prototype.",all:"All",search:"Player or team",empty:"Select a point or row to inspect the profile.",noResults:"No profiles match these filters.",notAccepted:"No archetype accepted: candidate groups did not meet separation and stability criteria.",small:"Insufficient sample to attempt clustering; PCA only.",accepted:"Exploratory groups, not validated tactical roles.",minutes:"Reconstructed minutes",cluster:"Exploratory cluster",noCluster:"No accepted group"};
+const names={CB:["Centrales","Centre-backs"],FB:["Laterales","Full-backs"],DM:["Pivotes","Defensive midfielders"],CM:["Centrocampistas","Central midfielders"],W:["Extremos","Wingers"],ST:["Delanteros","Strikers"]};
+let lang="es", selected=null, visible=[],points=[];
+const plot=$("plot"),ctx=plot.getContext("2d");
+const strings=()=>lang==="es"?ES:EN, pct=x=>new Intl.NumberFormat(lang,{style:"percent",maximumFractionDigits:1}).format(x), fold=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const key=p=>[p.tournament,p.team_id,p.player_id,p.role].join("|");
+function text(el,value){el.textContent=value}
+function translate(){
+ document.documentElement.lang=lang;
+ const t=strings(), previous=$("role").value||"CB";
+ for(const k of Object.keys(t))if($(k))text($(k),t[k]);
+ text($("tournament").options[0],t.all);$("search").placeholder=t.search;text($("lang"),lang==="es"?"EN":"ES");
+ $("role").replaceChildren(...Object.keys(data.roles).map(r=>new Option(r+" · "+names[r][lang==="es"?0:1],r)));$("role").value=previous;
+}
+function render(){
+ const role=$("role").value,t=strings(),r=data.roles[role],q=fold($("search").value.trim()),tournament=$("tournament").value;
+ visible=data.profiles.filter(p=>p.role===role&&(tournament==="all"||p.tournament===tournament)&&fold(p.player+" "+p.team).includes(q));
+ if(!visible.some(p=>key(p)===selected))selected=null;
+ text($("population"),visible.length);text($("variance"),pct(r.variance));text($("recall"),pct(r.recall));
+ text($("clusterNote"),r.status==="insufficient_identities"?t.small:r.status==="accepted_exploratory"?t.accepted:t.notAccepted);
+ $("players").replaceChildren(...visible.map(p=>{
+ const tr=document.createElement("tr");tr.tabIndex=0;tr.setAttribute("aria-selected",key(p)===selected?"true":"false");
+ for(const v of [p.player,p.team]){const td=document.createElement("td");text(td,v);tr.append(td);}
+ tr.onclick=()=>choose(p);tr.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choose(p);}};return tr;}));
+ const p=visible.find(p=>key(p)===selected);$("detail").replaceChildren();
+ if(!p)text($("detail"),visible.length?t.empty:t.noResults);else{
+ const title=document.createElement("strong");text(title,p.player);$("detail").append(title);
+ for(const line of [p.team+" · "+(p.tournament==="world-cup"?"FIFA World Cup 2022":"UEFA Euro 2024"),t.minutes+": "+Math.round(p.minutes),p.cluster?t.cluster+": "+p.cluster:t.noCluster,"PC1 "+p.pc1.toFixed(2)+" · PC2 "+p.pc2.toFixed(2)]){const para=document.createElement("p");text(para,line);$("detail").append(para);}
+ }
+ draw();
+}
+function choose(p){selected=key(p);render()}
+function draw(){
+ const bounds=plot.getBoundingClientRect(),w=bounds.width,h=bounds.height,dpr=window.devicePixelRatio||1;
+ plot.width=Math.max(1,Math.round(w*dpr));plot.height=Math.max(1,Math.round(h*dpr));ctx.scale(dpr,dpr);
+ const role=$("role").value,full=data.profiles.filter(p=>p.role===role),pad=42;
+ // Equal axis scales preserve the geometry of the two-dimensional projection.
+ const limX=Math.max(...full.map(p=>Math.abs(p.pc1)),.1)*1.12,limY=Math.max(...full.map(p=>Math.abs(p.pc2)),.1)*1.12;
+ const scale=Math.max(.01,Math.min((w-2*pad)/(2*limX),(h-2*pad)/(2*limY)));
+ const x=v=>w/2+v*scale,y=v=>h/2-v*scale;
+ ctx.strokeStyle="#294347";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pad,y(0));ctx.lineTo(w-pad,y(0));ctx.moveTo(x(0),pad);ctx.lineTo(x(0),h-pad);ctx.stroke();
+ ctx.fillStyle="#9bb2b4";ctx.font="12px system-ui";ctx.textAlign="center";ctx.fillText("PC1 · "+pct(data.roles[role].variance_ratio[0]),w/2,h-8);
+ ctx.save();ctx.translate(14,h/2);ctx.rotate(-Math.PI/2);ctx.fillText("PC2 · "+pct(data.roles[role].variance_ratio[1]),0,0);ctx.restore();
+ points=visible.map(p=>({p,x:x(p.pc1),y:y(p.pc2)}));
+ for(const pt of points){const chosen=key(pt.p)===selected;ctx.beginPath();ctx.arc(pt.x,pt.y,chosen?8:4.7,0,Math.PI*2);ctx.fillStyle=pt.p.tournament==="world-cup"?"#c0ed78":"#66c5cb";ctx.globalAlpha=chosen?1:.8;ctx.fill();ctx.globalAlpha=1;if(chosen){ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.stroke();}}
+}
+plot.addEventListener("click",e=>{const b=plot.getBoundingClientRect(),px=e.clientX-b.left,py=e.clientY-b.top;const near=points.map(pt=>({p:pt.p,d:Math.hypot(pt.x-px,pt.y-py)})).sort((a,b)=>a.d-b.d)[0];if(near&&near.d<=15)choose(near.p);});
+$("role").onchange=render;$("tournament").onchange=render;$("search").oninput=render;$("lang").onclick=()=>{lang=lang==="es"?"en":"es";translate();render()};window.addEventListener("resize",draw);translate();render();
+</script></body></html>
