@@ -1,0 +1,87 @@
+{
+  "checks": {
+    "all_queries_have_five_distinct_candidates": true,
+    "all_query_identity_profiles_excluded": true,
+    "bounded_monotone_scores": true,
+    "calibration_reference_matches_oracle": true,
+    "context_not_in_distance": true,
+    "contribution_shares_add_up": true,
+    "distance_formula": true,
+    "distinct_best_representatives": true,
+    "empty_candidate_response": true,
+    "feature_contributions_add_up": true,
+    "filter_before_deduplication": true,
+    "filter_independent_distance_and_score": true,
+    "full_exact_order": true,
+    "group_contributions_add_up": true,
+    "population_counts": true,
+    "same_role_only": true,
+    "score_midrank_formula": true,
+    "symmetric_distance": true,
+    "top_k_prefix": true
+  },
+  "directed_candidate_pairs_checked": 20794,
+  "passed_checks": 19,
+  "phase2_artifact_hashes": {
+    "performance_context.csv": "eb893ba1e7dbf5518d5974877dc60c83bb722be5905ebdb8c0eb71b0498f455d",
+    "style_spec.json": "d0dd5f6d758b6a715352337387ce6e9e289221fc376777049a645e775ce96fbe",
+    "style_vectors.json": "7600058bb4e6d66bf79635cecb4bf5ee27f686241bd516c7619a9ce067063188"
+  },
+  "queries_evaluated": 305,
+  "roles": {
+    "CB": {
+      "distinct_candidates_max": 92,
+      "distinct_candidates_min": 92,
+      "nearest_closeness_percentile_median": 99.207493,
+      "nearest_distance_median": 0.382145,
+      "profiles": 106,
+      "reference_pairs": 5552
+    },
+    "CM": {
+      "distinct_candidates_max": 15,
+      "distinct_candidates_min": 15,
+      "nearest_closeness_percentile_median": 95.833333,
+      "nearest_distance_median": 0.390333,
+      "profiles": 16,
+      "reference_pairs": 120
+    },
+    "DM": {
+      "distinct_candidates_max": 42,
+      "distinct_candidates_min": 42,
+      "nearest_closeness_percentile_median": 98.352713,
+      "nearest_distance_median": 0.439176,
+      "profiles": 46,
+      "reference_pairs": 1032
+    },
+    "FB": {
+      "distinct_candidates_max": 67,
+      "distinct_candidates_min": 67,
+      "nearest_closeness_percentile_median": 98.645231,
+      "nearest_distance_median": 0.404597,
+      "profiles": 75,
+      "reference_pairs": 2768
+    },
+    "ST": {
+      "distinct_candidates_max": 25,
+      "distinct_candidates_min": 25,
+      "nearest_closeness_percentile_median": 96.635731,
+      "nearest_distance_median": 0.490518,
+      "profiles": 30,
+      "reference_pairs": 431
+    },
+    "W": {
+      "distinct_candidates_max": 29,
+      "distinct_candidates_min": 29,
+      "nearest_closeness_percentile_median": 97.267206,
+      "nearest_distance_median": 0.489351,
+      "profiles": 32,
+      "reference_pairs": 494
+    }
+  },
+  "scope": "Computational correctness on a frozen historical sample; not football validity or transfer prediction.",
+  "source_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+  "status": "PASS",
+  "total_checks": 19,
+  "unique_player_ids": 272,
+  "version": "0.3.0"
+}

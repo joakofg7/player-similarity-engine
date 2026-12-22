@@ -1,13 +1,30 @@
 # Player Similarity Engine
 
-**Lab 09 · Football Intelligence — Phase 2: frozen role-specific style representation.**  
+**Lab 09 · Football Intelligence — Phase 3: explainable role-specific nearest-neighbour retrieval.**  
 Independent educational portfolio project by Joaquín Ferraro Gutiérrez.
 
 [Español](README_ES.md) · [Feature definitions and methodology](docs/methodology.md) · [Real-data quality evidence](snapshot/quality_report.json) · [Test log](snapshot/test_results.txt)
 
-The objective is to retrieve comparable footballers by their observed playing profile, not to predict quality, identify guaranteed transfers or rank players across positions. This release builds on the auditable data layer and adds a fitted, role-specific style representation. **Nearest-neighbour retrieval, clustering, PCA and the web dashboard are not yet implemented.**
+The objective is to retrieve comparable footballers by their observed playing profile, not to predict quality, identify guaranteed transfers or rank players across positions. This release adds exact, explainable same-role KNN retrieval on the frozen style representation. **Clustering, PCA, football-validity assessment and the web dashboard are not yet implemented.**
 
 ![StatsBomb source attribution](assets/statsbomb-logo-compact.png)
+
+## Phase 3 — implemented and executed
+
+[Retrieval methodology](docs/similarity_engine.md) · [Aggregate retrieval audit](snapshot/phase3/retrieval_audit.json) · [Test log](snapshot/phase3/test_results.txt)
+
+Exact weighted Euclidean neighbours within a role, with complete query identity exclusion and one best eligible profile per distinct player by default. Tournament, selection ID and minutes filters apply before ranking; neither weights nor closeness percentiles refit after filtering. Each neighbour includes feature/block squared contributions, normalized and raw values, clipping flags and separate performance context. The closeness percentile is a midrank against distinct-player pair distances in the full role cohort — **not a probability or a talent score**.
+
+All **19/19 retrieval checks** passed for **305 queries and 20,794 directed candidate pairs**, and all **39/39 cumulative automated tests** passed (including real-data tests). Every query has at least five distinct candidates before additional filters. The real sample is the FIFA World Cup 2022 and UEFA Euro 2024; this audit validates computation, not scouting quality. Individual profiles and rankings remain local.
+
+```bash
+python -m pse.similarity --phase2 output/phase2 find --role DM --tournament euro-2024
+python -m pse.similarity --phase2 output/phase2 neighbors --player-id PLAYER_ID --role DM --tournament euro-2024 --k 5
+python -m pse.retrieval_audit --phase2 output/phase2 --out output/phase3
+PSE_PHASE1=output/phase1 PSE_PHASE2=output/phase2 python -m unittest discover -s tests -v
+```
+
+Replace PLAYER_ID with a returned eligible ID. The real-cache tests additionally require the paths below.
 
 ## Phase 2 — implemented and executed
 
@@ -130,7 +147,7 @@ Unit tests require no source data; CI runs these by default. The integration tes
 
 1. Auditable historical source, time exposure, role-specific feature store — **implemented and executed**.
 2. Role-specific feature selection, missingness and robust normalisation, style vs performance separation — **implemented and executed**.
-3. Nearest-neighbour engine, distance decomposition, exclusion of the query player's other profiles.
+3. Nearest-neighbour engine, distance decomposition, exclusion of the query player's other profiles — **implemented and executed**.
 4. Clustering and PCA for exploration; cohort and stability diagnostics.
 5. Validation against historical examples and robustness to match/role exposure.
 6. Bilingual standalone application and portfolio integration, subject to data rights and validation.
