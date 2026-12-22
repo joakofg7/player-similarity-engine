@@ -1,0 +1,20 @@
+test_extra_time (test_features.ClockTests.test_extra_time) ... ok
+test_halftime_added_time (test_features.ClockTests.test_halftime_added_time) ... ok
+test_missing_end_rejected (test_features.ClockTests.test_missing_end_rejected) ... ok
+test_provider_negative_segment (test_features.ClockTests.test_provider_negative_segment) ... ok
+test_provider_overlapping_segment (test_features.ClockTests.test_provider_overlapping_segment) ... ok
+test_incomplete_pass_not_progressive (test_features.FeatureTests.test_incomplete_pass_not_progressive) ... ok
+test_movement_bad_coordinate_audited (test_features.FeatureTests.test_movement_bad_coordinate_audited) ... ok
+test_nonpenalty_shot (test_features.FeatureTests.test_nonpenalty_shot) ... ok
+test_progressive_completed_pass_and_restart (test_features.FeatureTests.test_progressive_completed_pass_and_restart) ... ok
+test_zero_denominators_and_eligibility (test_features.FeatureTests.test_zero_denominators_and_eligibility) ... ok
+test_duplicate_substitution_rejected (test_features.StateTests.test_duplicate_substitution_rejected) ... ok
+test_out_of_order_events_substitution_tactics_and_temporary_off (test_features.StateTests.test_out_of_order_events_substitution_tactics_and_temporary_off) ... ok
+test_role_at_boundary_and_outside (test_features.StateTests.test_role_at_boundary_and_outside) ... ok
+test_tactics_cannot_activate_a_bench_player (test_features.StateTests.test_tactics_cannot_activate_a_bench_player) ... ok
+test_pinned_snapshot_and_deterministic_rebuild (test_snapshot.SnapshotTests.test_pinned_snapshot_and_deterministic_rebuild) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 18.100s
+
+OK

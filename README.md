@@ -1,2 +1,116 @@
-# player-similarity-engine
-Machine learning engine for player similarity, football profiling and data-driven recruitment.
+# Player Similarity Engine
+
+**Lab 09 · Football Intelligence — Phase 1: reproducible player-role feature store.**  
+Independent educational portfolio project by Joaquín Ferraro Gutiérrez.
+
+[Español](README_ES.md) · [Feature definitions and methodology](docs/methodology.md) · [Real-data quality evidence](snapshot/quality_report.json) · [Test log](snapshot/test_results.txt)
+
+The objective is to retrieve comparable footballers by their observed playing profile, not to predict quality, identify guaranteed transfers or rank players across positions. This release establishes the auditable data layer; **nearest-neighbour retrieval, clustering, PCA and the web dashboard are not yet implemented.**
+
+![StatsBomb source attribution](assets/statsbomb-logo-compact.png)
+
+## Actual validated build
+
+Data: [StatsBomb Open Data](https://github.com/hudl/open-data), pinned to revision `4b73468fc5b0f1950f9f66fada70ad3a4f9327cb`. Reuses verified source caches from [Football Data Platform](https://github.com/joakofg7/football-data-platform).
+
+| Coverage | Observed |
+|---|---:|
+| Historical tournaments | FIFA World Cup 2022 and UEFA Euro 2024 |
+| Matches (including 10 with extra time) | 115 |
+| Verified source files | 234 |
+| Raw events | 422,561 |
+| Feature-event candidates attributed to exposure | 291,056 / 291,056 |
+| Players with reconstructed exposure (distinct provider IDs) | 1,021 |
+| Player–tournament–team–role profiles | 1,932 |
+| Player–match–team–role rows | 4,307 |
+| Candidate profiles after exposure/cohort rules | 305 |
+| Distinct eligible player IDs | 272 |
+| Data-quality checks | 25/25 |
+| Automated acceptance tests | 15/15, including two deterministic real-cache rebuilds |
+
+A player can appear in more than one tournament or more than one role; profiles are not counts of unique people. No age, current club, price, contract, tracking or injury data are inferred.
+
+### Eligible model cohorts (exploratory threshold, not quality)
+
+| Role | Eligible profiles |
+|---|---:|
+| Centre-back (CB) | 106 |
+| Full-back / wing-back (FB) | 75 |
+| Defensive midfield (DM) | 46 |
+| Central midfield (CM) | 16 |
+| Wide midfielder / winger (W) | 32 |
+| Striker (ST) | 30 |
+
+Attacking midfield (AM) has nine exposure-qualified profiles, below the pooled minimum of ten; goalkeepers are excluded from first-model eligibility. Those records remain in the private exports. Small role cohorts will require extra caution, feature selection and sensitivity testing.
+
+## Engineering architecture
+
+```mermaid
+flowchart LR
+ A[Verified StatsBomb source cache] --> B[Chronological lineup state]
+ B --> C[Position-specific exposure]
+ A --> D[Feature event extraction]
+ C --> E[Player-match-role mart]
+ D --> E
+ E --> F[Player-tournament-role mart]
+ F --> G{25 quality checks}
+ G -->|Pass| H[Private features and public quality evidence]
+ H -.-> I[Future KNN / clustering / PCA]
+```
+
+- Verify manifest revision, file sizes and SHA-256, fixture/team coverage, event uniqueness and baseline match/shot/pass counts.
+- Reconstruct active positions from Starting XI, substitution, tactical-shift, temporary-off/on and red-card events, ordered by period-relative time. Include recorded added time and extra time; exclude period 5.
+- Compare reconstruction with the independent lineup segments. 76 player-roster entries contained invalid negative/overlapping source intervals, so those segments are not used to calculate minutes. 17 otherwise valid lineup durations differ by more than three seconds. Five tactical diagrams disagree with registered-player membership; diagrams never create or remove slots.
+- Compute 27 candidate rate/percentage columns for distribution, progression, carrying, dribbling, non-penalty shooting and defensive event activity. Retain raw counts and actual denominators; percentage values with too few observations stay missing.
+- Gate candidate profiles at >=270 minutes in the **same role**, >=3 matches with exposure in that role, and >=10 eligible profiles in the pooled role cohort. This is a conservative exploration rule, not a validated threshold.
+
+## Reproduce locally
+
+Python 3.11+ (validated on Python 3.12); standard library only. The source caches are external, never committed here. If you already built Football Data Platform, use its existing raw directories. Otherwise clone that companion repository, then acquire its pinned sources. For example, from the Football Data Platform repository:
+
+```bash
+python -m fdp fetch --raw data/raw/world-cup
+python -m fdp.platform run --config configs/euro-2024.json --raw data/raw/euro-2024
+```
+
+Then, in this repository (assuming sibling directories):
+
+```bash
+python -m pse.build --world-cup ../football-data-platform/data/raw/world-cup --euro ../football-data-platform/data/raw/euro-2024
+python -m unittest discover -s tests -v
+```
+
+If your World Cup cache lives at `data/raw` instead, point `--world-cup` at that directory. The pinned real-cache test is opt-in:
+
+```bash
+PSE_WORLD_CUP=../football-data-platform/data/raw/world-cup PSE_EURO=../football-data-platform/data/raw/euro-2024 python -m unittest discover -s tests -v
+```
+
+PowerShell:
+
+```powershell
+$env:PSE_WORLD_CUP = "../football-data-platform/data/raw/world-cup"
+$env:PSE_EURO = "../football-data-platform/data/raw/euro-2024"
+python -m unittest discover -s tests -v
+```
+
+Outputs (local, ignored by Git):
+
+- `output/phase1/player_match_role.csv` — exposure and event features for every observed match-role.
+- `output/phase1/player_tournament_role.csv` — role-specific aggregated feature candidates and eligibility flags.
+- `output/phase1/quality_report.json` — controls, diagnostics, lineage, and exact SHA-256 of exports. Treat outputs as usable only when the report passes and export hashes match. The published `snapshot/` contains aggregate evidence, not player-level CSVs.
+
+Unit tests require no source data; CI runs these by default. The integration test validates both actual caches and two identical rebuilds when paths are configured.
+
+## Roadmap
+
+1. Auditable historical source, time exposure, role-specific feature store — **implemented and executed**.
+2. Role-specific feature selection, missingness and robust normalisation, style vs performance separation.
+3. Nearest-neighbour engine, distance decomposition, exclusion of the query player's other profiles.
+4. Clustering and PCA for exploration; cohort and stability diagnostics.
+5. Validation against historical examples and robustness to match/role exposure.
+6. Bilingual standalone application and portfolio integration, subject to data rights and validation.
+
+## Data terms and limitations
+
+StatsBomb Open Data is attributed as the source; see [provider's terms](https://github.com/hudl/open-data#terms--conditions). Where public football analysis is displayed, it must credit the provider and follow its attribution instructions, including logo display. The MIT licence covers original code, not third-party source data, derived player exports or marks. This repository releases code and aggregate audit evidence only. No raw event, roster, player-match or player-feature files are distributed. No connection to a club or endorsement is implied. Historical international tournaments are short and context-dependent; event counts are not tracking or complete scouting evidence. See [methodology](docs/methodology.md).
