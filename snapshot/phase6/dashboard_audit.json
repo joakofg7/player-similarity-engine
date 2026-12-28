@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "version": "0.6.0",
+  "tests": {
+    "passed": 60,
+    "failed": 0,
+    "skipped": 0
+  },
+  "historical_exact_retrieval": {
+    "queries": 305,
+    "top20_candidates_checked": 6020,
+    "matching_keys_distances_percentiles": 6020
+  },
+  "public_demo": {
+    "mode": "fictional",
+    "profiles": 108,
+    "roles": 6,
+    "sha256": "163d37ee2191418033274a3328815be9bcf205ac5580ea05f20e1c4e99e0cbe3",
+    "source_data_included": false
+  },
+  "private_html_published": false,
+  "browser_test_scope": "Exact embedded JavaScript with DOM/canvas stub; real browser layout is not covered by this test.",
+  "qualitative_video_validation": "pending"
+}

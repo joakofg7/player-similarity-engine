@@ -1,10 +1,25 @@
 # Player Similarity Engine · Lab 09
 
-Proyecto personal de Football Intelligence para explorar jugadores con estilos estadísticos similares. **Fases 1–5 completadas y ejecutadas: datos auditables, KNN explicable, PCA, arquetipos y pruebas de robustez histórica.** La vista PCA y los casos estadísticos locales están disponibles; quedan pendientes la revisión cualitativa mediante vídeo y el dashboard público.
+Proyecto personal de Football Intelligence para explorar jugadores con estilos estadísticos similares. **Fases 1–6 completadas: datos auditables, KNN explicable, PCA, robustez histórica y dashboard bilingüe.** La demo pública es ficticia; la versión histórica es privada. Queda pendiente la revisión cualitativa mediante vídeo.
 
 [English](README.md) · [Metodología técnica](docs/methodology.md) · [Auditoría real](snapshot/quality_report.json) · [Pruebas](snapshot/test_results.txt)
 
 ![StatsBomb source attribution](assets/statsbomb-logo-compact.png)
+
+## Fase 6 — aplicación interactiva
+
+[Demo (GitHub Pages)](https://joakofg7.github.io/player-similarity-engine/) · [Documentación del dashboard](docs/dashboard.md) · [Pruebas](snapshot/phase6/test_results.txt)
+
+Buscador por rol, filtros de candidatos, ranking exacto, comparación por variables, mapa PCA, evidencia de estabilidad y exportación CSV. La demo pública contiene 108 perfiles **ficticios**, simulados independientemente; la edición histórica local utiliza 305 perfiles elegibles y verifica los artefactos de las fases 4 y 5.
+
+```bash
+pip install -r requirements-phase4.txt
+python -m pse.dashboard --mode demo
+python -m pse.dashboard --mode private
+node tests/test_dashboard.js docs/index.html
+```
+
+Para GitHub Pages selecciona la rama `main` y la carpeta `/docs`. No publiques el HTML histórico ni las exportaciones individuales.
 
 ## Fase 5 — robustez histórica y revisión de casos
 
