@@ -9,6 +9,7 @@ import json
 import math
 from pathlib import Path
 import random
+import re
 from statistics import median
 import urllib.request
 import zipfile
@@ -325,6 +326,10 @@ def pca_projection(matrix,weights,ids):
 def identity_overlap(a,b,ids):
     return len(set(ids[a])&set(ids[b]))/5
 
+def decode_catalog_name(value):
+    """Decode literal Unicode escapes in the source catalogue, preserving existing accents."""
+    return re.sub(r"\\u([0-9A-Fa-f]{4})", lambda m: chr(int(m.group(1),16)), value)
+
 def profile_records(raw):
     ledger,players,teams,coverage=extract(raw)
     eligible=[];counts=Counter()
@@ -337,10 +342,9 @@ def profile_records(raw):
         p=players[pid]
         name=" ".join(x for x in (p.get("firstName"),p.get("middleName"),p.get("lastName")) if x).strip() or p["shortName"]
         # Some source names are literal escaped Unicode sequences; decode only valid escapes.
-        import re
-        name=re.sub(r"\\u([0-9A-Fa-f]{4})",lambda m:chr(int(m.group(1),16)),name)
-        short=re.sub(r"\\u([0-9A-Fa-f]{4})",lambda m:chr(int(m.group(1),16)),p.get("shortName") or name)
-        rec={"t":league,"teamId":team,"id":pid,"role":role,"name":short,"fullName":name,"team":teams[team]["name"],"minutes":minutes,"matches":len(parts),"values":v,"counts":c,"parts":parts}
+        name=decode_catalog_name(name)
+        short=decode_catalog_name(p.get("shortName") or name)
+        rec={"t":league,"teamId":team,"id":pid,"role":role,"name":short,"fullName":name,"team":decode_catalog_name(teams[team]["name"]),"minutes":minutes,"matches":len(parts),"values":v,"counts":c,"parts":parts}
         eligible.append(rec)
         counts["eligible"]+=1
     return eligible,coverage,dict(counts)

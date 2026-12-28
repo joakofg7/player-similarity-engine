@@ -1,11 +1,5 @@
 test_alignment_only_on_training (test_archetypes.ArchetypeTests.test_alignment_only_on_training) ... ok
-test_clear_synthetic_clusters_pass_and_holdout_measured (test_archetypes.ArchetypeTests.test_clear_synthetic_clusters_pass_and_holdout_measured) ... /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/joblib/externals/loky/backend/context.py:131: UserWarning: Could not find the number of physical cores for the following reason:
-found 0 physical cores < 1
-Returning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.
-  warnings.warn(
-  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/joblib/externals/loky/backend/context.py", line 255, in _count_physical_cores
-    raise ValueError(f"found {cpu_count_physical} physical cores < 1")
-ok
+test_clear_synthetic_clusters_pass_and_holdout_measured (test_archetypes.ArchetypeTests.test_clear_synthetic_clusters_pass_and_holdout_measured) ... ok
 test_identity_sampling_never_splits_repeat_players (test_archetypes.ArchetypeTests.test_identity_sampling_never_splits_repeat_players) ... ok
 test_invalid_pca (test_archetypes.ArchetypeTests.test_invalid_pca) ... ok
 test_neighbor_recall_deduplicates_identity (test_archetypes.ArchetypeTests.test_neighbor_recall_deduplicates_identity) ... ok
@@ -31,6 +25,7 @@ test_duplicate_substitution_rejected (test_features.StateTests.test_duplicate_su
 test_out_of_order_events_substitution_tactics_and_temporary_off (test_features.StateTests.test_out_of_order_events_substitution_tactics_and_temporary_off) ... ok
 test_role_at_boundary_and_outside (test_features.StateTests.test_role_at_boundary_and_outside) ... ok
 test_tactics_cannot_activate_a_bench_player (test_features.StateTests.test_tactics_cannot_activate_a_bench_player) ... ok
+test_catalogue_name_unicode (test_league.LeagueRules.test_catalogue_name_unicode) ... ok
 test_event_semantics (test_league.LeagueRules.test_event_semantics) ... ok
 test_invalid_substitution_excluded (test_league.LeagueRules.test_invalid_substitution_excluded) ... ok
 test_missing_geometry_and_subevent (test_league.LeagueRules.test_missing_geometry_and_subevent) ... ok
@@ -73,6 +68,6 @@ test_missing_share_and_exposure (test_validation.ValidationTests.test_missing_sh
 test_transfer_never_fits_on_target_tournament (test_validation.ValidationTests.test_transfer_never_fits_on_target_tournament) ... ok
 
 ----------------------------------------------------------------------
-Ran 67 tests in 47.823s
+Ran 68 tests in 50.670s
 
 OK

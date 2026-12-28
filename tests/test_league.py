@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 import unittest
 
-from pse.league import exposure,event_counts,values
+from pse.league import exposure,event_counts,values,decode_catalog_name
 from pse.league_dashboard import checked_payload
 from collections import Counter
 
@@ -22,6 +22,9 @@ def e(typ,sub,tags=(),positions=()):
     return {"eventId":typ,"subEventId":sub,"positions":list(positions),"tags":[{"id":x} for x in tags]}
 
 class LeagueRules(unittest.TestCase):
+    def test_catalogue_name_unicode(self):
+        self.assertEqual(decode_catalog_name(r"Bayern M\u00fcnchen"),"Bayern München")
+        self.assertEqual(decode_catalog_name("Cádiz"),"Cádiz")
     def test_substitute_and_dismissal(self):
         f=fixture();f["lineup"][0]["redCards"]="40";ex=exposure(f)
         self.assertEqual(ex[1],(0,40));self.assertEqual(ex[2],(0,60));self.assertEqual(ex[12],(60,90))
@@ -66,6 +69,7 @@ class PublishedLeague(unittest.TestCase):
         self.assertEqual(len({p["role"] for p in profiles}),3)
         self.assertTrue(all(p["minutes"]>=900 and p["matches"]>=10 for p in profiles))
         self.assertTrue(all("parts" not in p and "counts" not in p for p in profiles))
+        self.assertTrue(all(r"\u" not in p[k] for p in profiles for k in ("name","fullName","team")))
     @unittest.skipUnless(shutil.which("node"),"Node required for browser-script acceptance")
     def test_all_queries_and_exact_python_parity(self):
         with tempfile.TemporaryDirectory() as d:
