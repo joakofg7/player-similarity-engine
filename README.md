@@ -1,17 +1,30 @@
 # Player Similarity Engine
 
-**Lab 09 · Football Intelligence — Phase 6: bilingual interactive similarity dashboard.**  
+**Lab 09 · Football Intelligence — Phase 7: European League Edition, 2017/18.**  
 Independent educational portfolio project by Joaquín Ferraro Gutiérrez.
 
 [Español](README_ES.md) · [Feature definitions and methodology](docs/methodology.md) · [Real-data quality evidence](snapshot/quality_report.json) · [Test log](snapshot/test_results.txt)
 
-The objective is to retrieve comparable footballers by their observed playing profile, not to predict quality, identify guaranteed transfers or rank players across positions. This release adds historical robustness tests to the explainable KNN engine, weighted PCA and guarded cluster analysis. **Phases 1–6 are implemented. The public dashboard uses independently simulated profiles; the historical dashboard remains private. Qualitative/video validation remains pending.**
+The objective is to retrieve comparable footballers by their observed playing profile, not to predict quality, identify guaranteed transfers or rank players across positions. This release adds historical robustness tests to the explainable KNN engine, weighted PCA and guarded cluster analysis. **Phase 7 publishes 1,499 real historical league-club profiles under the Wyscout dataset’s CC BY 4.0 terms. The earlier synthetic demo remains available, and individual StatsBomb profiles remain private. Qualitative/video validation remains pending.**
 
 ![StatsBomb source attribution](assets/statsbomb-logo-compact.png)
 
+## Phase 7 — real league data
+
+[Open real-data dashboard](https://joakofg7.github.io/player-similarity-engine/) · [Fictional demo archive](https://joakofg7.github.io/player-similarity-engine/demo.html) · [League methodology](docs/league_methodology.md) · [Audit](snapshot/phase7/league_audit.json) · [Attribution and licence](docs/league-data/NOTICE.md)
+
+Wyscout/Pappalardo & Massucco, 2017/18: 1,826 league fixtures, 3,071,395 source events, 1,499 eligible profiles (1,492 distinct identities). The source catalogue provides three broad outfield role groups; this model does not infer a player's tactical role. The new data model is independent of StatsBomb. Nine team-match records with invalid or missing substitution information are excluded. This is historical exploratory analysis, not a current recruitment recommendation.
+
+```bash
+pip install -r requirements-phase4.txt
+python -m pse.league --download
+python -m pse.league_dashboard
+python -m unittest discover -s tests -p test_league.py -v
+```
+
 ## Phase 6 — interactive dashboard
 
-[Open demo (GitHub Pages)](https://joakofg7.github.io/player-similarity-engine/) · [Dashboard documentation](docs/dashboard.md) · [Verification](snapshot/phase6/test_results.txt)
+[Open fictional demo archive](https://joakofg7.github.io/player-similarity-engine/demo.html) · [Dashboard documentation](docs/dashboard.md) · [Verification](snapshot/phase6/test_results.txt)
 
 The bilingual, standalone application supports exact same-role retrieval, candidate filters, pairwise feature contributions and percentile profiles, PCA exploration, historical omission/stability evidence and CSV export. The public demo contains 108 **fictional** profiles and uses the same calculations as the private dashboard, not actual player data. The local historical build uses 305 eligible profiles; it verifies Phase 4/5 lineage before rendering.
 
@@ -19,7 +32,7 @@ The bilingual, standalone application supports exact same-role retrieval, candid
 pip install -r requirements-phase4.txt
 python -m pse.dashboard --mode demo
 python -m pse.dashboard --mode private
-node tests/test_dashboard.js docs/index.html
+node tests/test_dashboard.js docs/demo.html
 ```
 
 Activate GitHub Pages from `main`, folder `/docs`. Never publish the private HTML or player-level outputs.
@@ -216,8 +229,9 @@ Unit tests require no source data; CI runs these by default. The integration tes
 3. Nearest-neighbour engine, distance decomposition, exclusion of the query player's other profiles — **implemented and executed**.
 4. Clustering and PCA for exploration; identity resampling and projection diagnostics — **implemented and executed (no clustering candidate accepted)**.
 5. Historical match/exposure and weight sensitivity, train-only cross-tournament identity retrieval, statistical case dossiers — **implemented and executed**; human qualitative/video review remains pending.
-6. Bilingual standalone application — **implemented and computationally tested**; public synthetic demo and private historical edition.
+6. Bilingual standalone application — **implemented and computationally tested**; archived synthetic demo and private StatsBomb historical edition.
+7. European League Edition — **implemented and validated computationally** using CC BY 4.0 Wyscout 2017/18 data; qualitative validation and contemporary seasons remain pending.
 
 ## Data terms and limitations
 
-StatsBomb Open Data is attributed as the source; see [provider's terms](https://github.com/hudl/open-data#terms--conditions). Where public football analysis is displayed, it must credit the provider and follow its attribution instructions, including logo display. The MIT licence covers original code, not third-party source data, derived player exports or marks. This repository releases code, aggregate audit evidence and a fictional synthetic demo only. No raw event, roster, player-match or player-feature files are distributed. No connection to a club or endorsement is implied. Historical international tournaments are short and context-dependent; event counts are not tracking or complete scouting evidence. See [methodology](docs/methodology.md).
+StatsBomb Open Data is attributed as the source; see [provider's terms](https://github.com/hudl/open-data#terms--conditions). Where public football analysis is displayed, it must credit the provider and follow its attribution instructions, including logo display. The MIT licence covers original code, not third-party source data, derived player exports or marks. This repository releases original code, aggregate audit evidence, a fictional demo, and derived 2017/18 Wyscout season profiles with CC BY 4.0 attribution. No raw event or roster files, player-match exports or individual StatsBomb profiles are distributed. No connection to a club or endorsement is implied. Historical international tournaments are short and context-dependent; event counts are not tracking or complete scouting evidence. See [methodology](docs/methodology.md).

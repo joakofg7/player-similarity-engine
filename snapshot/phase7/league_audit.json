@@ -1,0 +1,557 @@
+{
+  "status": "PASS",
+  "version": "0.7.0",
+  "season": "2017/18",
+  "source_doi": "10.6084/m9.figshare.c.4415000.v5",
+  "paper_doi": "10.1038/s41597-019-0247-7",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "source_manifest": [
+    {
+      "file": "players.json",
+      "id": 15073721,
+      "bytes": 1737347,
+      "md5": "f28ddf6326281efeda6488b2169f5609",
+      "sha256": "877a111cb1005b73df5645e9338bd74fb4b496bace2fbc545a72abb3b73efa2e",
+      "url": "https://ndownloader.figshare.com/files/15073721"
+    },
+    {
+      "file": "teams.json",
+      "id": 15073697,
+      "bytes": 27404,
+      "md5": "1381ff9449f21105090729cf0e086b5b",
+      "sha256": "9f7a4a3b3d92c0be33f40613ad6e6eb4316c3b9771ec74c61a22c9b8ece23a4d",
+      "url": "https://ndownloader.figshare.com/files/15073697"
+    },
+    {
+      "file": "competitions.json",
+      "id": 15073685,
+      "bytes": 1209,
+      "md5": "3dc210a4805dda5337b0ff9f7eaa407a",
+      "sha256": "39a738d2bc97638502e1ead01d661b54c623d6d6b37f77de3846f9a94db7a3a1",
+      "url": "https://ndownloader.figshare.com/files/15073685"
+    },
+    {
+      "file": "matches.zip",
+      "id": 14464622,
+      "bytes": 645097,
+      "md5": "51d80beb17480919f69a53a0152c2d71",
+      "sha256": "c8f92bb7533e5c127e043cee764c991b5c25b4f5e70a65be931baae0b1765ce9",
+      "url": "https://ndownloader.figshare.com/files/14464622"
+    },
+    {
+      "file": "events.zip",
+      "id": 14464685,
+      "bytes": 77323413,
+      "md5": "7c20e8647e7eda58d7838a0c7b1ec6ab",
+      "sha256": "877e015b716ffdeea18f04418e3f24fed307ed03c37ff305cabe1f47c4822a45",
+      "url": "https://ndownloader.figshare.com/files/14464685"
+    },
+    {
+      "file": "eventid2name.csv",
+      "id": 21385245,
+      "bytes": 1001,
+      "md5": "46daf16100ece0c743eedc9adcfea162",
+      "sha256": "ce7bafb341b36ab4c6093bf1c09c967e9cea10d4223724a1fc679086e5d16842",
+      "url": "https://ndownloader.figshare.com/files/21385245"
+    },
+    {
+      "file": "tags2name.csv",
+      "id": 21385239,
+      "bytes": 1754,
+      "md5": "e7acb14918d00e40c80a898b1da8fc39",
+      "sha256": "e0bc1bd8ff6ea5339586fdfc3e8e9b285a4a18f1ae2f5868ccc9ec9cecc8a922",
+      "url": "https://ndownloader.figshare.com/files/21385239"
+    }
+  ],
+  "coverage": {
+    "england": {
+      "clubs": 20,
+      "eligible_team_match_share": 0.993421052631579,
+      "excluded_stoppage_events": 38971,
+      "excluded_team_match_events": 4040,
+      "excluded_team_matches": 5,
+      "exclusion_missing substitution list": 5,
+      "goalkeeper_appearances": 760,
+      "included_outfield_events": 528835,
+      "matches": 380,
+      "missing_subevent_id": 1442,
+      "outfield_appearances": 9529,
+      "outside_nominal_interval_events": 34,
+      "outside_outfield_positive_exposure_events": 26946,
+      "profile_season_keys": 487,
+      "source_events": 643150,
+      "team_matches": 760,
+      "unassigned_events": 44324,
+      "zero_nominal_minute_appearances": 99
+    },
+    "france": {
+      "clubs": 20,
+      "eligible_team_match_share": 0.9986842105263158,
+      "excluded_stoppage_events": 29592,
+      "excluded_team_match_events": 653,
+      "excluded_team_matches": 1,
+      "exclusion_missing substitution list": 1,
+      "goalkeeper_appearances": 770,
+      "included_outfield_events": 530792,
+      "matches": 380,
+      "missing_subevent_id": 1448,
+      "outfield_appearances": 9664,
+      "outside_nominal_interval_events": 69,
+      "outside_outfield_positive_exposure_events": 26933,
+      "profile_season_keys": 509,
+      "source_events": 632807,
+      "team_matches": 760,
+      "unassigned_events": 44768,
+      "zero_nominal_minute_appearances": 70
+    },
+    "germany": {
+      "clubs": 18,
+      "eligible_team_match_share": 1.0,
+      "excluded_stoppage_events": 22870,
+      "goalkeeper_appearances": 615,
+      "included_outfield_events": 435594,
+      "involvement_geometry_missing": 1,
+      "matches": 306,
+      "missing_subevent_id": 1148,
+      "outfield_appearances": 7805,
+      "outside_nominal_interval_events": 35,
+      "outside_outfield_positive_exposure_events": 25489,
+      "pass_geometry_missing": 1,
+      "profile_season_keys": 452,
+      "source_events": 519407,
+      "team_matches": 612,
+      "unassigned_events": 35419,
+      "zero_nominal_minute_appearances": 81
+    },
+    "italy": {
+      "clubs": 20,
+      "eligible_team_match_share": 0.9960526315789474,
+      "excluded_stoppage_events": 35930,
+      "excluded_team_match_events": 2196,
+      "excluded_team_matches": 3,
+      "exclusion_invalid substitution chain": 3,
+      "goalkeeper_appearances": 768,
+      "included_outfield_events": 537868,
+      "matches": 380,
+      "missing_subevent_id": 1519,
+      "outfield_appearances": 9717,
+      "outside_nominal_interval_events": 22,
+      "outside_outfield_positive_exposure_events": 27685,
+      "profile_season_keys": 510,
+      "source_events": 647372,
+      "team_matches": 760,
+      "unassigned_events": 43671,
+      "zero_nominal_minute_appearances": 54
+    },
+    "spain": {
+      "clubs": 20,
+      "eligible_team_match_share": 1.0,
+      "excluded_stoppage_events": 26853,
+      "goalkeeper_appearances": 770,
+      "included_outfield_events": 530043,
+      "matches": 380,
+      "missing_subevent_id": 1766,
+      "outfield_appearances": 9722,
+      "outside_nominal_interval_events": 62,
+      "outside_outfield_positive_exposure_events": 27325,
+      "profile_season_keys": 522,
+      "source_events": 628659,
+      "team_matches": 760,
+      "unassigned_events": 44376,
+      "zero_nominal_minute_appearances": 63
+    }
+  },
+  "gate": {
+    "eligible": 1499,
+    "below_exposure_gate": 981
+  },
+  "roles": {
+    "DEF": {
+      "profiles": 602,
+      "unique_players": 600,
+      "selected_features": [
+        {
+          "name": "open_passes_per90",
+          "group": "distribution",
+          "weight": 0.125,
+          "transform": "log1p",
+          "clip_low": 3.389226274599248,
+          "clip_high": 4.20137453860893,
+          "center": 3.727591890071226,
+          "scale_iqr": 0.3355041693386491
+        },
+        {
+          "name": "ground_def_duels_per90",
+          "group": "defending",
+          "weight": 0.125,
+          "transform": "log1p",
+          "clip_low": 1.621795160720829,
+          "clip_high": 2.3217562031287953,
+          "center": 2.029175326161,
+          "scale_iqr": 0.30809282595847165
+        },
+        {
+          "name": "progressive_passes_per90",
+          "group": "progression",
+          "weight": 0.125,
+          "transform": "log1p",
+          "clip_low": 2.435273185535682,
+          "clip_high": 3.3121470753062647,
+          "center": 2.8410667072149836,
+          "scale_iqr": 0.3575622707928243
+        },
+        {
+          "name": "mean_event_x_share",
+          "group": "location",
+          "weight": 0.125,
+          "transform": "share",
+          "clip_low": 0.3083319781494021,
+          "clip_high": 0.5149754688379299,
+          "center": 0.3839177512896306,
+          "scale_iqr": 0.1232206141812468
+        },
+        {
+          "name": "long_pass_share",
+          "group": "distribution",
+          "weight": 0.125,
+          "transform": "share",
+          "clip_low": 0.11129667067412637,
+          "clip_high": 0.28079532751639047,
+          "center": 0.18872708147745515,
+          "scale_iqr": 0.0770809430384925
+        },
+        {
+          "name": "interceptions_per90",
+          "group": "defending",
+          "weight": 0.125,
+          "transform": "log1p",
+          "clip_low": 1.5377351063984115,
+          "clip_high": 2.101314570290989,
+          "center": 1.8519748424385052,
+          "scale_iqr": 0.22094778691148687
+        },
+        {
+          "name": "final_third_passes_per90",
+          "group": "progression",
+          "weight": 0.125,
+          "transform": "log1p",
+          "clip_low": 1.4531032654315372,
+          "clip_high": 2.3393095192001043,
+          "center": 1.9002574832854093,
+          "scale_iqr": 0.3538284382295336
+        },
+        {
+          "name": "wide_event_share",
+          "group": "location",
+          "weight": 0.125,
+          "transform": "share",
+          "clip_low": 0.1741963741293874,
+          "clip_high": 0.800995634474262,
+          "center": 0.4639309131116124,
+          "scale_iqr": 0.4907981385600118
+        }
+      ],
+      "candidate_features": {
+        "distribution": [
+          "open_passes_per90",
+          "long_pass_share"
+        ],
+        "defending": [
+          "ground_def_duels_per90",
+          "interceptions_per90",
+          "clearances_per90",
+          "aerial_duels_per90"
+        ],
+        "progression": [
+          "progressive_passes_per90",
+          "final_third_passes_per90"
+        ],
+        "location": [
+          "mean_event_x_share",
+          "wide_event_share"
+        ]
+      },
+      "pca_variance": 0.643054729094209,
+      "pca_top5_identity_recall": 0.17807308970099667,
+      "valid_omissions": 14784,
+      "attempted_omissions": 14784,
+      "lomo_top5_mean": 0.8476044680188014,
+      "bilateral_trials": 12,
+      "bilateral_top5_mean": 0.7740863787375415,
+      "block_weight_top5_mean": 0.8715946843853821
+    },
+    "FWD": {
+      "profiles": 314,
+      "unique_players": 309,
+      "selected_features": [
+        {
+          "name": "nonpenalty_shots_per90",
+          "group": "shooting",
+          "weight": 0.2,
+          "transform": "log1p",
+          "clip_low": 0.7351212050771742,
+          "clip_high": 1.4135589752699138,
+          "center": 1.125601825335604,
+          "scale_iqr": 0.25291621133244147
+        },
+        {
+          "name": "open_passes_per90",
+          "group": "link_play",
+          "weight": 0.2,
+          "transform": "log1p",
+          "clip_low": 2.6837745991082773,
+          "clip_high": 3.80900850430159,
+          "center": 3.1565590066332394,
+          "scale_iqr": 0.4906319330289759
+        },
+        {
+          "name": "key_passes_per90",
+          "group": "creation",
+          "weight": 0.1,
+          "transform": "log1p",
+          "clip_low": 0.08664942768077455,
+          "clip_high": 0.6949081831355136,
+          "center": 0.3206606273254866,
+          "scale_iqr": 0.23490766771640642
+        },
+        {
+          "name": "take_ons_per90",
+          "group": "duels",
+          "weight": 0.1,
+          "transform": "log1p",
+          "clip_low": 0.39034669312558434,
+          "clip_high": 1.5735978897770921,
+          "center": 0.9785019953052803,
+          "scale_iqr": 0.5275692579910758
+        },
+        {
+          "name": "mean_event_x_share",
+          "group": "location",
+          "weight": 0.1,
+          "transform": "share",
+          "clip_low": 0.5752676576916851,
+          "clip_high": 0.6868942268004902,
+          "center": 0.6372075997262171,
+          "scale_iqr": 0.04353535757296301
+        },
+        {
+          "name": "crosses_per90",
+          "group": "creation",
+          "weight": 0.1,
+          "transform": "log1p",
+          "clip_low": 0.25673987736749937,
+          "clip_high": 1.5629882350347368,
+          "center": 0.8117989097252871,
+          "scale_iqr": 0.5604799169076972
+        },
+        {
+          "name": "aerial_duels_per90",
+          "group": "duels",
+          "weight": 0.1,
+          "transform": "log1p",
+          "clip_low": 0.6679159891112904,
+          "clip_high": 2.6270484090868185,
+          "center": 1.6730649733397676,
+          "scale_iqr": 0.9191614070135654
+        },
+        {
+          "name": "wide_event_share",
+          "group": "location",
+          "weight": 0.1,
+          "transform": "share",
+          "clip_low": 0.25096278138844536,
+          "clip_high": 0.6401114081996434,
+          "center": 0.4037369574923515,
+          "scale_iqr": 0.20186924977016119
+        }
+      ],
+      "candidate_features": {
+        "shooting": [
+          "nonpenalty_shots_per90"
+        ],
+        "link_play": [
+          "open_passes_per90",
+          "progressive_passes_per90"
+        ],
+        "creation": [
+          "key_passes_per90",
+          "crosses_per90",
+          "box_entry_passes_per90"
+        ],
+        "duels": [
+          "take_ons_per90",
+          "aerial_duels_per90"
+        ],
+        "location": [
+          "mean_event_x_share",
+          "wide_event_share"
+        ]
+      },
+      "pca_variance": 0.7010852350409669,
+      "pca_top5_identity_recall": 0.2554140127388535,
+      "valid_omissions": 8703,
+      "attempted_omissions": 8703,
+      "lomo_top5_mean": 0.8801603413764052,
+      "bilateral_trials": 12,
+      "bilateral_top5_mean": 0.8097664543524415,
+      "block_weight_top5_mean": 0.8696178343949045
+    },
+    "MID": {
+      "profiles": 583,
+      "unique_players": 583,
+      "selected_features": [
+        {
+          "name": "open_passes_per90",
+          "group": "distribution",
+          "weight": 0.1,
+          "transform": "log1p",
+          "clip_low": 3.258635799838023,
+          "clip_high": 4.258109593669004,
+          "center": 3.735092974248157,
+          "scale_iqr": 0.39911394704263925
+        },
+        {
+          "name": "final_third_passes_per90",
+          "group": "progression",
+          "weight": 0.2,
+          "transform": "log1p",
+          "clip_low": 1.2108647385042026,
+          "clip_high": 2.562751789467371,
+          "center": 1.9511230192438465,
+          "scale_iqr": 0.5379047020117695
+        },
+        {
+          "name": "key_passes_per90",
+          "group": "creation",
+          "weight": 0.1,
+          "transform": "log1p",
+          "clip_low": 0.03666697436011342,
+          "clip_high": 0.584860167038089,
+          "center": 0.25605888402126875,
+          "scale_iqr": 0.26939697437511917
+        },
+        {
+          "name": "ground_def_duels_per90",
+          "group": "duels",
+          "weight": 0.1,
+          "transform": "log1p",
+          "clip_low": 1.5297462456347846,
+          "clip_high": 2.3810188553890925,
+          "center": 2.0371103733715965,
+          "scale_iqr": 0.3657203694437161
+        },
+        {
+          "name": "mean_event_x_share",
+          "group": "location",
+          "weight": 0.2,
+          "transform": "share",
+          "clip_low": 0.4274465092855086,
+          "clip_high": 0.6296744565425023,
+          "center": 0.5180095693779905,
+          "scale_iqr": 0.10123085201076276
+        },
+        {
+          "name": "long_pass_share",
+          "group": "distribution",
+          "weight": 0.1,
+          "transform": "share",
+          "clip_low": 0.0823661562813538,
+          "clip_high": 0.20191025140969523,
+          "center": 0.13471502590673576,
+          "scale_iqr": 0.05216353986459482
+        },
+        {
+          "name": "box_entry_passes_per90",
+          "group": "creation",
+          "weight": 0.1,
+          "transform": "log1p",
+          "clip_low": 0.5305112279675788,
+          "clip_high": 1.7602154722029304,
+          "center": 1.1833964223812463,
+          "scale_iqr": 0.5908111170931372
+        },
+        {
+          "name": "take_ons_per90",
+          "group": "duels",
+          "weight": 0.1,
+          "transform": "log1p",
+          "clip_low": 0.25186724785968556,
+          "clip_high": 1.451515188024762,
+          "center": 0.8045534569471926,
+          "scale_iqr": 0.5401249578736635
+        }
+      ],
+      "candidate_features": {
+        "distribution": [
+          "open_passes_per90",
+          "long_pass_share"
+        ],
+        "progression": [
+          "progressive_passes_per90",
+          "final_third_passes_per90"
+        ],
+        "creation": [
+          "key_passes_per90",
+          "box_entry_passes_per90",
+          "crosses_per90"
+        ],
+        "duels": [
+          "ground_def_duels_per90",
+          "take_ons_per90",
+          "interceptions_per90"
+        ],
+        "location": [
+          "mean_event_x_share",
+          "wide_event_share"
+        ]
+      },
+      "pca_variance": 0.7204341395507139,
+      "pca_top5_identity_recall": 0.1927958833619211,
+      "valid_omissions": 15630,
+      "attempted_omissions": 15630,
+      "lomo_top5_mean": 0.8810289853726899,
+      "bilateral_trials": 12,
+      "bilateral_top5_mean": 0.8191252144082332,
+      "block_weight_top5_mean": 0.8715951972555745
+    }
+  },
+  "profiles": 1499,
+  "unique_players": 1492,
+  "matches": 1826,
+  "events": 3071395,
+  "leagues": 5,
+  "limitations": [
+    "One historical season; not current recruitment data",
+    "Source catalogue role, not match-specific position",
+    "Nominal regulation minutes; source minute rounding; one-minute attribution tolerance",
+    "No tracking, xG, pressure, or league-strength adjustment",
+    "No sporting/video validation; clustering not evaluated for this edition"
+  ],
+  "quality_checks": {
+    "pinned_source_archive_bytes_md5_sha256": true,
+    "all_five_round_robin_fixture_inventories": true,
+    "globally_unique_event_ids": true,
+    "event_accounting": true,
+    "valid_roster_exposure_and_metric_denominators": true,
+    "at_least_99pct_accepted_team_matches_each_league": true,
+    "each_league_out_of_nominal_interval_event_share_below_0_1pct": true,
+    "minimum_exposure_and_complete_selected_vectors": true,
+    "frozen_weights_and_support_invariants": true,
+    "all_browser_queries_top20_python_parity": true
+  },
+  "retrieval_crosscheck": {
+    "queries": 1499,
+    "ranked_candidates": 29980,
+    "distance_tolerance": 1e-10,
+    "score_tolerance_points": 0.005,
+    "key_order_exact": true,
+    "test_scope": "Actual browser JS in DOM/canvas stub and independent Python exact oracle; not browser layout."
+  },
+  "public_asset_manifest_sha256": "6563326c6aa529e719d326b777f4e1779d3b749436e65fbb1a26d18920dc5837",
+  "public_data": {
+    "chunks": 13,
+    "profiles": 1499,
+    "raw_events_or_rosters_published": false,
+    "StatsBomb_individual_data_published": false
+  }
+}

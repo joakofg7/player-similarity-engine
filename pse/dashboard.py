@@ -198,7 +198,7 @@ def main():
     parser.add_argument("--out",type=Path)
     args=parser.parse_args()
     payload=demo_payload() if args.mode=="demo" else private_payload(args.phase1,args.phase2,args.phase4,args.phase5)
-    out=args.out or Path("docs/index.html" if args.mode=="demo" else "output/phase6/Player_Similarity_Engine_Private.html")
+    out=args.out or Path("docs/demo.html" if args.mode=="demo" else "output/phase6/Player_Similarity_Engine_Private.html")
     if args.mode=="private" and out.resolve().is_relative_to((ROOT/"docs").resolve()):
         raise ValueError("Do not write private profiles into the GitHub Pages directory")
     print(render(payload,out))

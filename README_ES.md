@@ -1,14 +1,27 @@
 # Player Similarity Engine · Lab 09
 
-Proyecto personal de Football Intelligence para explorar jugadores con estilos estadísticos similares. **Fases 1–6 completadas: datos auditables, KNN explicable, PCA, robustez histórica y dashboard bilingüe.** La demo pública es ficticia; la versión histórica es privada. Queda pendiente la revisión cualitativa mediante vídeo.
+Proyecto personal de Football Intelligence para explorar jugadores con estilos estadísticos similares. **Fase 7 completada: edición pública con 1.499 perfiles reales de las cinco grandes ligas europeas (2017/18).** Se conserva la demo ficticia y se mantienen en privado los perfiles individuales de StatsBomb. Queda pendiente la revisión cualitativa mediante vídeo.
 
 [English](README.md) · [Metodología técnica](docs/methodology.md) · [Auditoría real](snapshot/quality_report.json) · [Pruebas](snapshot/test_results.txt)
 
 ![StatsBomb source attribution](assets/statsbomb-logo-compact.png)
 
+## Fase 7 — datos reales de ligas europeas
+
+[Dashboard real](https://joakofg7.github.io/player-similarity-engine/) · [Demo ficticia histórica](https://joakofg7.github.io/player-similarity-engine/demo.html) · [Metodología](docs/league_methodology.md) · [Auditoría](snapshot/phase7/league_audit.json) · [Atribución y licencia](docs/league-data/NOTICE.md)
+
+Wyscout/Pappalardo y Massucco (2019), bajo CC BY 4.0: 1.826 partidos de liga, 3.071.395 eventos de origen y 1.499 perfiles elegibles (1.492 identidades distintas). La posición principal del catálogo se agrupa en defensa, centrocampista y delantero. No se mezcla con StatsBomb ni se infieren roles tácticos. Se excluyen nueve registros equipo-partido por cadenas de sustituciones ausentes o inválidas. Resultados históricos, no recomendaciones de mercado actuales.
+
+```bash
+pip install -r requirements-phase4.txt
+python -m pse.league --download
+python -m pse.league_dashboard
+python -m unittest discover -s tests -p test_league.py -v
+```
+
 ## Fase 6 — aplicación interactiva
 
-[Demo (GitHub Pages)](https://joakofg7.github.io/player-similarity-engine/) · [Documentación del dashboard](docs/dashboard.md) · [Pruebas](snapshot/phase6/test_results.txt)
+[Demo ficticia histórica](https://joakofg7.github.io/player-similarity-engine/demo.html) · [Documentación del dashboard](docs/dashboard.md) · [Pruebas](snapshot/phase6/test_results.txt)
 
 Buscador por rol, filtros de candidatos, ranking exacto, comparación por variables, mapa PCA, evidencia de estabilidad y exportación CSV. La demo pública contiene 108 perfiles **ficticios**, simulados independientemente; la edición histórica local utiliza 305 perfiles elegibles y verifica los artefactos de las fases 4 y 5.
 
@@ -16,7 +29,7 @@ Buscador por rol, filtros de candidatos, ranking exacto, comparación por variab
 pip install -r requirements-phase4.txt
 python -m pse.dashboard --mode demo
 python -m pse.dashboard --mode private
-node tests/test_dashboard.js docs/index.html
+node tests/test_dashboard.js docs/demo.html
 ```
 
 Para GitHub Pages selecciona la rama `main` y la carpeta `/docs`. No publiques el HTML histórico ni las exportaciones individuales.
@@ -134,8 +147,8 @@ python -m unittest discover -s tests -v
 
 Las instrucciones completas, incluida la prueba con cachés reales, están en [README.md](README.md). Python 3.11+; las fases 1–3 no necesitan dependencias externas. La fase 4 utiliza dependencias opcionales fijadas en `requirements-phase4.txt`. Los CSV y los datos originales permanecen en local. El código y la evidencia agregada se publican en GitHub.
 
-## Próxima fase
+## Próximos pasos
 
-Construir una interfaz bilingüe que permita explorar vecinos, comparar perfiles y ver la evidencia de sensibilidad. Revisar la distribución permitida según las condiciones de la fuente antes de publicar; completar la validación cualitativa mediante vídeo. El sistema será experimental, no una recomendación automática de fichaje.
+Validación cualitativa mediante vídeo de casos históricos, estudio del contexto de ligas y disponibilidad de otras temporadas con licencia compatible. El sistema es experimental, no una recomendación automática de fichaje.
 
-Fuente: [StatsBomb Open Data](https://github.com/hudl/open-data). No hay conexión ni afiliación con clubes o proveedores. La licencia MIT se aplica al código propio; los datos y marcas de terceros conservan sus condiciones.
+Fuentes: [StatsBomb Open Data](https://github.com/hudl/open-data) (perfiles individuales privados) y [Wyscout / Pappalardo y Massucco](https://doi.org/10.6084/m9.figshare.c.4415000.v5) (perfiles derivados publicados con atribución CC BY 4.0). La licencia MIT se aplica al código propio. No hay afiliación ni respaldo de clubes o proveedores.

@@ -17,7 +17,7 @@ def payload(path):
 
 class PublicDashboardTests(unittest.TestCase):
     def test_isolated_demo(self):
-        p=payload(ROOT/"docs/index.html")
+        p=payload(ROOT/"docs/demo.html")
         self.assertEqual(p["mode"],"demo")
         self.assertIsNone(p["revision"])
         self.assertEqual(len(p["profiles"]),108)
@@ -27,7 +27,7 @@ class PublicDashboardTests(unittest.TestCase):
         self.assertTrue(all(0 <= x["valid"] <= x["attempts"] for x in p["profiles"]))
     @unittest.skipUnless(shutil.which("node"),"Node.js required")
     def test_public_interactions(self):
-        subprocess.run(["node",str(ROOT/"tests/test_dashboard.js"),str(ROOT/"docs/index.html")],check=True,capture_output=True,text=True)
+        subprocess.run(["node",str(ROOT/"tests/test_dashboard.js"),str(ROOT/"docs/demo.html")],check=True,capture_output=True,text=True)
 
 @unittest.skipUnless(os.environ.get("PSE_PHASE2") and os.environ.get("PSE_PRIVATE_DASHBOARD") and shutil.which("node"),"Set PSE_PHASE2, PSE_PRIVATE_DASHBOARD and install Node.js")
 class HistoricalDashboardTests(unittest.TestCase):

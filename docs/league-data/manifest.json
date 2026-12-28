@@ -1,0 +1,73 @@
+{
+  "season": "2017/18",
+  "source_doi": "10.6084/m9.figshare.c.4415000.v5",
+  "licence": "CC BY 4.0",
+  "asset_files": [
+    {
+      "path": "docs/league-data/profiles-v070-01-a528f39209.js",
+      "sha256": "a528f392095e763ca3f18a0a0266a2146ef1e41d3fc727365e35a4f3a9a1533c",
+      "profiles": 116
+    },
+    {
+      "path": "docs/league-data/profiles-v070-02-7f479eb70b.js",
+      "sha256": "7f479eb70b06595952b1a15a4632e910c31346f463d35279a578f5eb3d028077",
+      "profiles": 117
+    },
+    {
+      "path": "docs/league-data/profiles-v070-03-76fa103cad.js",
+      "sha256": "76fa103cad0cafbc71ea15dfc457df0395d749e2629886afa1ef9921ef816f50",
+      "profiles": 117
+    },
+    {
+      "path": "docs/league-data/profiles-v070-04-6592613f21.js",
+      "sha256": "6592613f2180a18356964b7873e4cac75d97a49bcb9f112b816d42204a3b3fa5",
+      "profiles": 117
+    },
+    {
+      "path": "docs/league-data/profiles-v070-05-5a3bc42b4b.js",
+      "sha256": "5a3bc42b4bbffcac8e920630be07fa659d500f081857d8478e3b378e99a5c969",
+      "profiles": 116
+    },
+    {
+      "path": "docs/league-data/profiles-v070-06-99fad4d414.js",
+      "sha256": "99fad4d4143a536a029a3bafb6ac72ea0856c4e0bcc2ef259972520dc4796eb2",
+      "profiles": 117
+    },
+    {
+      "path": "docs/league-data/profiles-v070-07-55cd0b1357.js",
+      "sha256": "55cd0b1357cc448229c16ec9f91be69dbb822c90e3802ce055a3ed57060f3a9c",
+      "profiles": 116
+    },
+    {
+      "path": "docs/league-data/profiles-v070-08-f5a95831fd.js",
+      "sha256": "f5a95831fd3cc035b5c975a36ef2890fc771a02bbb02a67b8be99aad9334c0b1",
+      "profiles": 117
+    },
+    {
+      "path": "docs/league-data/profiles-v070-09-58b50ea526.js",
+      "sha256": "58b50ea526688ed9108ca228e512922e4e1f5dce6f076f002a3310e263997bc4",
+      "profiles": 117
+    },
+    {
+      "path": "docs/league-data/profiles-v070-10-0e49c146da.js",
+      "sha256": "0e49c146da12618a4526f9911b1e2e1783929eb734c684d9417ff3b8914704fe",
+      "profiles": 117
+    },
+    {
+      "path": "docs/league-data/profiles-v070-11-82e572a1dc.js",
+      "sha256": "82e572a1dcc37cd419be51e52a87198110042e8348104db82f5f624ef046f37e",
+      "profiles": 116
+    },
+    {
+      "path": "docs/league-data/profiles-v070-12-9ec72796bb.js",
+      "sha256": "9ec72796bbc90ff2461c5c99dca12b8fa0eeb0bfc758b99d84216b0a80fee923",
+      "profiles": 116
+    },
+    {
+      "path": "docs/league-data/profiles-v070-13-116db0b16f.js",
+      "sha256": "116db0b16f1c22c4f6e7569d31ec45c5b11a03507a79f2798fda2a88e5f5029b",
+      "profiles": 100
+    }
+  ],
+  "index_sha256": "c2591273bd0565d72f0c6009ae35cf7e76bde23624ddc66001fa5fafea9c0b9d"
+}

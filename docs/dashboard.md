@@ -2,9 +2,9 @@
 
 ## Editions and deployment
 
-- Public: `docs/index.html` is self-contained browser code and independently simulated match/role observations (18 profiles per role, six roles, 108 total). No actual StatsBomb player-level observations, vectors, projections or names are in it. The simulation includes repeat identities.
+- Public: `docs/demo.html` is self-contained browser code and independently simulated match/role observations (18 profiles per role, six roles, 108 total). No actual StatsBomb player-level observations, vectors, projections or names are in it. The simulation includes repeat identities.
 - Private: `output/phase6/Player_Similarity_Engine_Private.html` incorporates the validated local historical features, frozen scalers, PCA, Phase 5 stability, and recomputed per-candidate omission support. It is an offline HTML file: no server or API needed. Do not share or commit it.
-- Rebuild using `python -m pse.dashboard --mode demo` or `--mode private` after installing the pinned Phase 4 requirements; private generation requires validated Phases 1, 2, 4 and 5. CLI arguments allow alternate input directories. Deploy Pages from main /docs.
+- Rebuild using `python -m pse.dashboard --mode demo` or `--mode private` after installing the pinned Phase 4 requirements; private generation requires validated Phases 1, 2, 4 and 5. CLI arguments allow alternate input directories. The synthetic demo is preserved at /demo.html; the European League Edition now occupies /index.html. Deploy Pages from main /docs.
 - ES and EN, with `?lang=en` for direct entry; locale toggle inside the app. Download CSV contains the currently displayed ranking.
 
 ## Interpretation
