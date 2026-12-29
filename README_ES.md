@@ -1,10 +1,16 @@
 # Player Similarity Engine · Lab 09
 
-Proyecto personal de Football Intelligence para explorar jugadores con estilos estadísticos similares. **Fase 7 completada: edición pública con 1.499 perfiles reales de las cinco grandes ligas europeas (2017/18).** Se conserva la demo ficticia y se mantienen en privado los perfiles individuales de StatsBomb. Queda pendiente la revisión cualitativa mediante vídeo.
+Proyecto personal de Football Intelligence para explorar jugadores con estilos estadísticos similares. **Fase 8: validación temporal y cuaderno de scouting sobre la edición pública de 1.499 perfiles reales de las cinco grandes ligas europeas (2017/18).** Se conserva la demo ficticia y se mantienen en privado los perfiles individuales de StatsBomb. Queda pendiente la revisión cualitativa mediante vídeo.
 
 [English](README.md) · [Metodología técnica](docs/methodology.md) · [Auditoría real](snapshot/quality_report.json) · [Pruebas](snapshot/test_results.txt)
 
 ![StatsBomb source attribution](assets/statsbomb-logo-compact.png)
+
+## Fase 8 — Scouting Casebook
+
+[Cuaderno interactivo bilingüe](https://joakofg7.github.io/player-similarity-engine/cases.html?lang=es) · [Protocolo temporal](docs/casebook_methodology.md) · [Auditoría](snapshot/phase8/casebook_audit.json) · [Pruebas](snapshot/phase8/test_results.txt)
+
+Corte cronológico el 1 de enero de 2018. Ajuste únicamente en la primera ventana (1.415 perfiles), con 1.124 perfiles jugador-club comparables en ambas. Solapamiento medio de los cinco vecinos en el conjunto común: 7,12% DEF, 10,36% MID y 15,75% FWD, frente a azar teórico de 1,09%, 1,14% y 2,22%. El resultado muestra inestabilidad y no es una validación deportiva. Los casos Hummels, Modrić y Firmino incluyen ranking inicial, contraste temporal, candidato de rango mediano, partidos sugeridos, 108 pistas de reloj de evento y ficha local de revisión sin conocer el ranking. Aún no se han emitido valoraciones de vídeo.
 
 ## Fase 7 — datos reales de ligas europeas
 

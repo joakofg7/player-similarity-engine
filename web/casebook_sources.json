@@ -1,0 +1,32 @@
+{
+ "context": {
+  "build_up_defender": [
+   {"publisher":"Bundesliga / Tifo Football · 26 Apr 2018","url":"https://www.youtube.com/watch?v=0Wz5EL8b-TI","note":["La descripción oficial identifica a Hummels y Boateng como centrales con participación relevante en la construcción del Bayern de esa temporada. Es contexto, no una evaluación de los candidatos.","The official description identifies Hummels and Boateng as centre-backs involved in Bayern's build-up that season. It is context, not a candidate assessment."]},
+   {"publisher":"UEFA · 2016/17 technical report","url":"https://www.uefa.com/uefachampionsleague/news/0231-0e94e1cc5df1-53b94dddd271-1000--champions-league-technical-report-2-building-from-the-back/","note":["Un informe de la edición 2016/17 describe la salida de balón del Madrid con conexiones de Ramos hacia Marcelo y Kroos. Es una temporada anterior; no demuestra la similitud con Hummels en liga 2017/18.","A report from the 2016/17 edition describes Madrid building through Ramos's connections to Marcelo and Kroos. It is a prior season, not evidence that Ramos matches Hummels in the 2017/18 league."]}
+  ],
+  "midfield_connector": [
+   {"publisher":"UEFA · 2017/18 technical report, pp. 36–37","url":"https://www.uefa.com/MultimediaFiles/Download/Publications/uefaorg/General/02/56/86/48/2568648_DOWNLOAD.pdf#page=19","note":["Los observadores técnicos explican la alternancia de Kroos y Modrić al bajar para construir el juego frente a la estructura de Casemiro. El informe trata de Champions, no de la liga analizada.","Technical observers describe Kroos and Modrić dropping to build, with Casemiro's positioning changing accordingly. This report covers Champions League, not the league sample."]},
+   {"publisher":"FC Bayern · 24 Feb 2018","url":"https://fcbayern.com/en/news/matchreports/2018/02/match-report-bundesliga-fc-bayern---hertha-berlin-240218","note":["La crónica confirma a Thiago en el centro del campo ante un Hertha muy replegado. Contrastar su función en ese contexto y en el partido de visitante, sin asumir equivalencia táctica.","The match report places Thiago in midfield against a deep Hertha block. Compare his role in that context and the away match without assuming tactical equivalence."]},
+   {"publisher":"Bundesliga · 10 Mar 2017","url":"https://www.youtube.com/watch?v=YIFR_Mp7vIY","note":["La descripción del perfil oficial previo a la temporada resalta su creación desde zonas retrasadas. Es contexto descriptivo de 2016/17, no una validación de la presente prueba.","The prior-season official profile description highlights his deep creation. It is descriptive 2016/17 context, not validation of this test."]}
+  ],
+  "link_forward": [
+   {"publisher":"Coaches' Voice · Liverpool's front three","url":"https://learning.coachesvoice.com/premier-league-liverpool-roberto-firmino-mo-salah-sadio-mane/","note":["El análisis retrospectivo destaca el papel de Firmino como enlace y sus contribuciones defensivas en las transiciones de 2017/18. La presión sin balón no está medida directamente por estos datos.","The retrospective analysis emphasises Firmino's link play and defensive transition contributions in 2017/18. Off-ball pressing is not directly measured by this dataset."]},
+   {"publisher":"LALIGA · 2017/18","url":"https://www.laliga.com/noticias/solidez-y-velocidad-los-conceptos-clave-del-nuevo-valencia-de-marcelino","note":["LaLiga describe el 4-4-2 de Marcelino y los movimientos que generan superioridad interior. La estructura de Valencia es distinta de la de Liverpool: observar si Rodrigo ofrece apoyos y amenazas comparables, no exigir funciones idénticas.","LaLiga describes Marcelino's 4-4-2 and movements that create central overloads. Valencia's structure differs from Liverpool's: assess comparable support and threats, rather than expecting identical duties."]},
+   {"publisher":"RTVE · 13 Jan 2018","url":"https://www.rtve.es/deportes/20180113/valencia-sigue-enganchado-a-cabeza/1659663.shtml","note":["La crónica de la visita al Deportivo confirma el protagonismo goleador de Rodrigo en ese encuentro. Un gol no prueba semejanza de estilo: revisar apoyos, desmarques y transiciones.","The Deportivo match report confirms Rodrigo's scoring contribution in that game. A goal is not evidence of style similarity: review link play, runs and transitions."]}
+  ]
+ },
+ "fixture_links": {
+  "2516928":[{"kind":"highlights","publisher":"FC Bayern TV","url":"https://fcbayern.com/fcbayerntv/en/videos/2018/02/video-fcb---schalke-match-highlights-100218"},{"kind":"report","publisher":"FC Bayern","url":"https://fcbayern.com/es/noticias/matchreports/2018/02/cronica-bundesliga-fc-bayern---schalke"}],
+  "2516926":[{"kind":"report","publisher":"FC Bayern","url":"https://fcbayern.com/en/news/matchreports/2018/02/match-report-bundesliga-fsv-mainz-05---fc-bayern-030218"}],
+  "2565772":[{"kind":"sourceVideo","publisher":"LALIGA (YouTube)","url":"https://www.youtube.com/watch?v=nCKhpnQkhoA"},{"kind":"report","publisher":"RTVE","url":"https://www.rtve.es/deportes/20180210/real-madrid-vs-real-sociedad-jornada-23-laliga/1676820.shtml"}],
+  "2565766":[{"kind":"report","publisher":"RTVE","url":"https://www.rtve.es/deportes/20180203/levante-real-madrid-jornada-22/1672465.shtml"}],
+  "2565733":[{"kind":"report","publisher":"BDfutbol","url":"https://www.bdfutbol.com/es/p/p.php?id=29145"}],
+  "2565723":[{"kind":"report","publisher":"RC Celta","url":"https://rccelta.es/club/actualidad/el-celta-soberbio-y-ambicioso-roza-la-hazana-ante-el-real-madrid-2-2/"}],
+  "2516946":[{"kind":"report","publisher":"FC Bayern","url":"https://fcbayern.com/en/news/matchreports/2018/02/match-report-bundesliga-fc-bayern---hertha-berlin-240218"}],
+  "2516945":[{"kind":"report","publisher":"FC Bayern","url":"https://fcbayern.com/en/news/matchreports/2018/02/match-report-bundesliga-vfl-wolfsburg---fc-bayern-170218"}],
+  "2499943":[{"kind":"highlights","publisher":"Liverpool FC","url":"https://www.liverpoolfc.com/video/highlights-liverpool-vs-man-city-4-3-oxlade-chamberlain-mane-firmino-salah-2018"}],
+  "2499957":[{"kind":"report","publisher":"Liverpool FC","url":"https://www.liverpoolfc.com/news/first-team/288212-match-report-liverpool-s-unbeaten-run-ended-by-swansea"}],
+  "2565722":[{"kind":"report","publisher":"RTVE","url":"https://www.rtve.es/deportes/20180106/jornada-18-valencia-girona/1655900.shtml"}],
+  "2565732":[{"kind":"report","publisher":"RTVE","url":"https://www.rtve.es/deportes/20180113/valencia-sigue-enganchado-a-cabeza/1659663.shtml"}]
+ }
+}

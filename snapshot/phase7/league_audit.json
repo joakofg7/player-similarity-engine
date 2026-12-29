@@ -547,12 +547,13 @@
     "key_order_exact": true,
     "test_scope": "Actual browser JS in DOM/canvas stub and independent Python exact oracle; not browser layout."
   },
-  "public_asset_manifest_sha256": "2b9e6b9d0dd7aded15780310978ced8242d87c427fad07f8685a440036dc9052",
+  "public_asset_manifest_sha256": "b0c16411882cf49608dcf192d81e174bba05718f050f9ae8f5cbba6caef12e73",
   "public_data": {
     "chunks": 13,
     "profiles": 1499,
     "raw_events_or_rosters_published": false,
     "StatsBomb_individual_data_published": false,
-    "catalogue_display_normalization": "Literal Unicode escapes normalized in player and club labels; numeric features and rankings unchanged."
+    "catalogue_display_normalization": "Literal Unicode escapes normalized in player and club labels; numeric features and rankings unchanged.",
+    "navigation_update": "Phase 8 casebook link added; the full-season dataset and model values are unchanged."
   }
 }
