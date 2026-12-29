@@ -1,0 +1,1496 @@
+{
+  "status": "PASS",
+  "version": "0.10.0",
+  "dataset_doi": "10.6084/m9.figshare.c.4415000.v5",
+  "paper_doi": "10.1038/s41597-019-0247-7",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "source_manifest": [
+    {
+      "file": "players.json",
+      "id": 15073721,
+      "bytes": 1737347,
+      "md5": "f28ddf6326281efeda6488b2169f5609",
+      "sha256": "877a111cb1005b73df5645e9338bd74fb4b496bace2fbc545a72abb3b73efa2e",
+      "url": "https://ndownloader.figshare.com/files/15073721"
+    },
+    {
+      "file": "teams.json",
+      "id": 15073697,
+      "bytes": 27404,
+      "md5": "1381ff9449f21105090729cf0e086b5b",
+      "sha256": "9f7a4a3b3d92c0be33f40613ad6e6eb4316c3b9771ec74c61a22c9b8ece23a4d",
+      "url": "https://ndownloader.figshare.com/files/15073697"
+    },
+    {
+      "file": "competitions.json",
+      "id": 15073685,
+      "bytes": 1209,
+      "md5": "3dc210a4805dda5337b0ff9f7eaa407a",
+      "sha256": "39a738d2bc97638502e1ead01d661b54c623d6d6b37f77de3846f9a94db7a3a1",
+      "url": "https://ndownloader.figshare.com/files/15073685"
+    },
+    {
+      "file": "matches.zip",
+      "id": 14464622,
+      "bytes": 645097,
+      "md5": "51d80beb17480919f69a53a0152c2d71",
+      "sha256": "c8f92bb7533e5c127e043cee764c991b5c25b4f5e70a65be931baae0b1765ce9",
+      "url": "https://ndownloader.figshare.com/files/14464622"
+    },
+    {
+      "file": "events.zip",
+      "id": 14464685,
+      "bytes": 77323413,
+      "md5": "7c20e8647e7eda58d7838a0c7b1ec6ab",
+      "sha256": "877e015b716ffdeea18f04418e3f24fed307ed03c37ff305cabe1f47c4822a45",
+      "url": "https://ndownloader.figshare.com/files/14464685"
+    },
+    {
+      "file": "eventid2name.csv",
+      "id": 21385245,
+      "bytes": 1001,
+      "md5": "46daf16100ece0c743eedc9adcfea162",
+      "sha256": "ce7bafb341b36ab4c6093bf1c09c967e9cea10d4223724a1fc679086e5d16842",
+      "url": "https://ndownloader.figshare.com/files/21385245"
+    },
+    {
+      "file": "tags2name.csv",
+      "id": 21385239,
+      "bytes": 1754,
+      "md5": "e7acb14918d00e40c80a898b1da8fc39",
+      "sha256": "e0bc1bd8ff6ea5339586fdfc3e8e9b285a4a18f1ae2f5868ccc9ec9cecc8a922",
+      "url": "https://ndownloader.figshare.com/files/21385239"
+    }
+  ],
+  "cutoff_utc": "2018-01-01 00:00:00",
+  "min_minutes": 450,
+  "min_matches": 5,
+  "context_fields": [
+    "peer_passes_per90",
+    "opponent_passes_per90",
+    "peer_long_share",
+    "opponent_long_share",
+    "peer_origin_x_share",
+    "opponent_origin_x_share",
+    "home_share"
+  ],
+  "league_fields": [
+    "england",
+    "france",
+    "germany",
+    "italy",
+    "spain"
+  ],
+  "ridge_alpha": 0.2,
+  "clip_z": 3.0,
+  "coverage": {
+    "england": {
+      "clubs": 20,
+      "eligible_team_match_share": 0.993421052631579,
+      "excluded_stoppage_events": 38971,
+      "excluded_team_match_events": 4040,
+      "excluded_team_matches": 5,
+      "exclusion_missing substitution list": 5,
+      "goalkeeper_appearances": 760,
+      "included_outfield_events": 528835,
+      "matches": 380,
+      "missing_subevent_id": 1442,
+      "outfield_appearances": 9529,
+      "outside_nominal_interval_events": 34,
+      "outside_outfield_positive_exposure_events": 26946,
+      "profile_season_keys": 487,
+      "source_events": 643150,
+      "team_matches": 760,
+      "unassigned_events": 44324,
+      "zero_nominal_minute_appearances": 99
+    },
+    "france": {
+      "clubs": 20,
+      "eligible_team_match_share": 0.9986842105263158,
+      "excluded_stoppage_events": 29592,
+      "excluded_team_match_events": 653,
+      "excluded_team_matches": 1,
+      "exclusion_missing substitution list": 1,
+      "goalkeeper_appearances": 770,
+      "included_outfield_events": 530792,
+      "matches": 380,
+      "missing_subevent_id": 1448,
+      "outfield_appearances": 9664,
+      "outside_nominal_interval_events": 69,
+      "outside_outfield_positive_exposure_events": 26933,
+      "profile_season_keys": 509,
+      "source_events": 632807,
+      "team_matches": 760,
+      "unassigned_events": 44768,
+      "zero_nominal_minute_appearances": 70
+    },
+    "germany": {
+      "clubs": 18,
+      "eligible_team_match_share": 1.0,
+      "excluded_stoppage_events": 22870,
+      "goalkeeper_appearances": 615,
+      "included_outfield_events": 435594,
+      "involvement_geometry_missing": 1,
+      "matches": 306,
+      "missing_subevent_id": 1148,
+      "outfield_appearances": 7805,
+      "outside_nominal_interval_events": 35,
+      "outside_outfield_positive_exposure_events": 25489,
+      "pass_geometry_missing": 1,
+      "profile_season_keys": 452,
+      "source_events": 519407,
+      "team_matches": 612,
+      "unassigned_events": 35419,
+      "zero_nominal_minute_appearances": 81
+    },
+    "italy": {
+      "clubs": 20,
+      "eligible_team_match_share": 0.9960526315789474,
+      "excluded_stoppage_events": 35930,
+      "excluded_team_match_events": 2196,
+      "excluded_team_matches": 3,
+      "exclusion_invalid substitution chain": 3,
+      "goalkeeper_appearances": 768,
+      "included_outfield_events": 537868,
+      "matches": 380,
+      "missing_subevent_id": 1519,
+      "outfield_appearances": 9717,
+      "outside_nominal_interval_events": 22,
+      "outside_outfield_positive_exposure_events": 27685,
+      "profile_season_keys": 510,
+      "source_events": 647372,
+      "team_matches": 760,
+      "unassigned_events": 43671,
+      "zero_nominal_minute_appearances": 54
+    },
+    "spain": {
+      "clubs": 20,
+      "eligible_team_match_share": 1.0,
+      "excluded_stoppage_events": 26853,
+      "goalkeeper_appearances": 770,
+      "included_outfield_events": 530043,
+      "matches": 380,
+      "missing_subevent_id": 1766,
+      "outfield_appearances": 9722,
+      "outside_nominal_interval_events": 62,
+      "outside_outfield_positive_exposure_events": 27325,
+      "profile_season_keys": 522,
+      "source_events": 628659,
+      "team_matches": 760,
+      "unassigned_events": 44376,
+      "zero_nominal_minute_appearances": 63
+    }
+  },
+  "accounting": {
+    "source_player_match_records": 46437,
+    "included_player_match_records": 46322,
+    "included_holdout": 23208,
+    "included_opening": 23114,
+    "excluded_context_player_match_records": 115,
+    "distinct_fixtures_with_exclusion": 9,
+    "opening_exposure_eligible": 1412,
+    "holdout_exposure_eligible": 1441
+  },
+  "roles": {
+    "DEF": {
+      "features": [
+        {
+          "name": "open_passes_per90",
+          "group": "distribution",
+          "weight": 0.125,
+          "transform": "log1p",
+          "clip_low": 3.3322545399325065,
+          "clip_high": 4.207662874209273,
+          "center": 3.7275065730368286,
+          "scale_iqr": 0.34806549400125464
+        },
+        {
+          "name": "ground_def_duels_per90",
+          "group": "defending",
+          "weight": 0.125,
+          "transform": "log1p",
+          "clip_low": 1.6064822447530296,
+          "clip_high": 2.3704065264531127,
+          "center": 2.0244790171105493,
+          "scale_iqr": 0.33517788108958735
+        },
+        {
+          "name": "progressive_passes_per90",
+          "group": "progression",
+          "weight": 0.125,
+          "transform": "log1p",
+          "clip_low": 2.4353227966080193,
+          "clip_high": 3.3463670713953872,
+          "center": 2.8527161433701007,
+          "scale_iqr": 0.3799156512087123
+        },
+        {
+          "name": "mean_event_x_share",
+          "group": "location",
+          "weight": 0.125,
+          "transform": "share",
+          "clip_low": 0.3053337997141459,
+          "clip_high": 0.5241135481286829,
+          "center": 0.382993762993763,
+          "scale_iqr": 0.12187223575965084
+        },
+        {
+          "name": "long_pass_share",
+          "group": "distribution",
+          "weight": 0.125,
+          "transform": "share",
+          "clip_low": 0.11022296015180266,
+          "clip_high": 0.29326860167727353,
+          "center": 0.1895551257253385,
+          "scale_iqr": 0.07977257703384305
+        },
+        {
+          "name": "interceptions_per90",
+          "group": "defending",
+          "weight": 0.125,
+          "transform": "log1p",
+          "clip_low": 1.4999978993073178,
+          "clip_high": 2.1490327327771603,
+          "center": 1.8562979903656263,
+          "scale_iqr": 0.2614903225698626
+        },
+        {
+          "name": "final_third_passes_per90",
+          "group": "progression",
+          "weight": 0.125,
+          "transform": "log1p",
+          "clip_low": 1.3688596003599054,
+          "clip_high": 2.4124087215044545,
+          "center": 1.900958761193047,
+          "scale_iqr": 0.38207035666786004
+        },
+        {
+          "name": "wide_event_share",
+          "group": "location",
+          "weight": 0.125,
+          "transform": "share",
+          "clip_low": 0.16511819116135662,
+          "clip_high": 0.8047647402694509,
+          "center": 0.4608567208271787,
+          "scale_iqr": 0.5060025772753819
+        }
+      ],
+      "context_model": {
+        "center": [
+          38.56100856692516,
+          39.34638162026961,
+          0.16015579687587778,
+          0.16425127512093612,
+          0.4981649001086996,
+          0.4889407957910648,
+          0.495721000690222,
+          0.21492007104795738,
+          0.20426287744227353,
+          0.18294849023090587,
+          0.20603907637655416,
+          0.19182948490230906
+        ],
+        "scale": [
+          8.739801911581553,
+          5.754716767268544,
+          0.02281873113592374,
+          0.015086400599542426,
+          0.02107882708491099,
+          0.020019135947855676,
+          0.08483696709031047,
+          0.41076688536041667,
+          0.40316194555200213,
+          0.3866242881055657,
+          0.40445886735544506,
+          0.3937396774830091
+        ],
+        "intercept": [
+          0.05299348826182985,
+          -0.033416584875357584,
+          0.0181151554945992,
+          0.12352971773480347,
+          0.057489879720249326,
+          -0.06018140024645499,
+          -0.015111234814047905,
+          0.06697641109966654
+        ],
+        "beta": [
+          [
+            0.2592737173430458,
+            -0.019527511529929,
+            0.028816173149390372,
+            0.14120711810758252,
+            -0.22866694060968484,
+            -0.16633307939970576,
+            0.013859149280102675,
+            0.07918941074271103
+          ],
+          [
+            -0.14809467630747702,
+            -0.05743921924723116,
+            -0.056738190257582984,
+            -0.090062747217879,
+            0.06489513622061978,
+            0.059622945301123643,
+            -0.09297039438195462,
+            -0.05026697444055847
+          ],
+          [
+            -0.13297204418344255,
+            0.0411615597266899,
+            -0.11365598820568593,
+            0.08685029101331217,
+            0.09931276883731509,
+            -0.04529703999875875,
+            -0.01605467366528914,
+            0.07844034576314385
+          ],
+          [
+            -0.05239844215966585,
+            0.026348625564795232,
+            -0.029721706677015815,
+            0.011369815243289469,
+            0.007142031535693408,
+            0.03973738214140588,
+            0.00722714595991995,
+            0.0295069256850411
+          ],
+          [
+            0.08024017424743228,
+            -0.17359163771979563,
+            0.2634201820124268,
+            -0.26701060662507664,
+            0.14388828959913985,
+            0.14780844624612188,
+            0.08981061093172517,
+            -0.2716688503004431
+          ],
+          [
+            0.006457829621413922,
+            -0.0497673040227914,
+            0.09428275572883028,
+            -0.23382179548997545,
+            0.04673429512222975,
+            0.15752887941451346,
+            -0.10380389845592411,
+            -0.1592245666157368
+          ],
+          [
+            0.03696342859436785,
+            -0.010570958100833222,
+            0.03986811418597274,
+            -0.014079968238701729,
+            0.030272350332355178,
+            -0.01639693890182918,
+            0.017754620752222016,
+            -0.01623453340366538
+          ],
+          [
+            -0.02032908923152738,
+            -0.011876129968533005,
+            -0.03275042589160608,
+            0.022684234710942726,
+            0.015070142564008107,
+            0.0004625298360834946,
+            0.013248689345917266,
+            0.014115546386765982
+          ],
+          [
+            -0.03188174015811494,
+            0.01674685662634936,
+            -0.005141192235249932,
+            -0.040921445579719495,
+            -0.010905591830011064,
+            -0.007538936753143751,
+            -0.0660808385078317,
+            -0.014822360289908692
+          ],
+          [
+            0.04114442480775602,
+            -0.025597109083069114,
+            0.0336607578437816,
+            0.013564762102962232,
+            0.014526998776929985,
+            -0.0024855687776651784,
+            0.05136684588261236,
+            -0.007373969373861411
+          ],
+          [
+            0.024807386107464014,
+            0.01464451593115706,
+            0.030933881103400906,
+            -0.007545230350698537,
+            -0.037707468696054416,
+            0.006243646967962218,
+            0.025006142723908765,
+            -0.005611799977909241
+          ],
+          [
+            -0.012030741256732948,
+            0.005333435994290306,
+            -0.025397556107674902,
+            0.012666506047353603,
+            0.01991425823772143,
+            0.0032638400966464973,
+            -0.022284952032088953,
+            0.013456379464069494
+          ]
+        ],
+        "alpha": 0.2,
+        "clip": 3.0
+      },
+      "opening_profiles": 563,
+      "common_profiles": 454,
+      "opening_identities": 563,
+      "common_identities": 454,
+      "baseline": {
+        "common_top5_overlap_pct": 7.2247,
+        "zero_overlap_pct": 70.0441,
+        "same_top1_pct": 1.5419,
+        "original_top5_recovered_pct": 5.9471,
+        "original_top5_available_pct": 83.4361,
+        "same_league_top5_opening_pct": 24.5815,
+        "same_league_top5_holdout_pct": 24.978
+      },
+      "adjusted": {
+        "common_top5_overlap_pct": 5.3744,
+        "zero_overlap_pct": 76.2115,
+        "same_top1_pct": 1.3216,
+        "original_top5_recovered_pct": 4.7137,
+        "original_top5_available_pct": 84.5374,
+        "same_league_top5_opening_pct": 20.6608,
+        "same_league_top5_holdout_pct": 24.5374
+      },
+      "holdout_model_agreement_pct": 32.6432,
+      "chance_pct": 1.1038,
+      "context_r2_opening": [
+        0.681486,
+        0.084088,
+        0.311867,
+        0.344326,
+        0.348059,
+        0.170433,
+        0.202802,
+        0.300047
+      ],
+      "context_r2_holdout": [
+        0.613973,
+        0.072091,
+        0.263128,
+        0.286822,
+        0.320975,
+        0.201288,
+        0.163835,
+        0.25197
+      ]
+    },
+    "MID": {
+      "features": [
+        {
+          "name": "open_passes_per90",
+          "group": "distribution",
+          "weight": 0.1,
+          "transform": "log1p",
+          "clip_low": 3.2351670630881344,
+          "clip_high": 4.272667400330742,
+          "center": 3.737455609780647,
+          "scale_iqr": 0.413206715390924
+        },
+        {
+          "name": "progressive_passes_per90",
+          "group": "progression",
+          "weight": 0.2,
+          "transform": "log1p",
+          "clip_low": 1.8889421731730005,
+          "clip_high": 3.200929365671195,
+          "center": 2.5997860922622666,
+          "scale_iqr": 0.5282577772179664
+        },
+        {
+          "name": "key_passes_per90",
+          "group": "creation",
+          "weight": 0.1,
+          "transform": "log1p",
+          "clip_low": 0.0,
+          "clip_high": 0.6319806287011258,
+          "center": 0.25058188801772185,
+          "scale_iqr": 0.2974274399511336
+        },
+        {
+          "name": "ground_def_duels_per90",
+          "group": "duels",
+          "weight": 0.1,
+          "transform": "log1p",
+          "clip_low": 1.4716619705156955,
+          "clip_high": 2.4235690272555543,
+          "center": 2.025296354078507,
+          "scale_iqr": 0.38968802409232106
+        },
+        {
+          "name": "mean_event_x_share",
+          "group": "location",
+          "weight": 0.2,
+          "transform": "share",
+          "clip_low": 0.42835546373555844,
+          "clip_high": 0.6304240878378379,
+          "center": 0.5206763882603376,
+          "scale_iqr": 0.10636329760862934
+        },
+        {
+          "name": "long_pass_share",
+          "group": "distribution",
+          "weight": 0.1,
+          "transform": "share",
+          "clip_low": 0.08179296808329067,
+          "clip_high": 0.20797413793103448,
+          "center": 0.13656757647855572,
+          "scale_iqr": 0.05221030934521685
+        },
+        {
+          "name": "box_entry_passes_per90",
+          "group": "creation",
+          "weight": 0.1,
+          "transform": "log1p",
+          "clip_low": 0.4561805192676723,
+          "clip_high": 1.80721964390105,
+          "center": 1.1778420321494394,
+          "scale_iqr": 0.5580736128821328
+        },
+        {
+          "name": "take_ons_per90",
+          "group": "duels",
+          "weight": 0.1,
+          "transform": "log1p",
+          "clip_low": 0.21210190764219983,
+          "clip_high": 1.4618786447223744,
+          "center": 0.7969624975919596,
+          "scale_iqr": 0.5725386986536196
+        }
+      ],
+      "context_model": {
+        "center": [
+          39.0688243365333,
+          38.92419250576057,
+          0.16513054128423954,
+          0.16432241215056667,
+          0.48589554966919735,
+          0.4881517031837535,
+          0.5013202760595515,
+          0.21611721611721613,
+          0.21062271062271062,
+          0.18864468864468864,
+          0.1813186813186813,
+          0.2032967032967033
+        ],
+        "scale": [
+          8.818800406887547,
+          5.794527181584855,
+          0.024938291794265516,
+          0.014569857256711253,
+          0.020951509194852516,
+          0.02028756106362626,
+          0.08280797765202398,
+          0.41159514697692967,
+          0.40775088521381486,
+          0.39122611120787637,
+          0.3852819968847947,
+          0.40245143026879104
+        ],
+        "intercept": [
+          0.012872625262925257,
+          -0.042974671743986184,
+          0.0785871006098237,
+          -0.07442984408627706,
+          0.051930515023517115,
+          0.03910020890316607,
+          -0.02566416331564298,
+          0.04112044381317414
+        ],
+        "beta": [
+          [
+            0.11530394110923922,
+            -0.04314033102088773,
+            0.14761844355392253,
+            -0.09907278007679933,
+            0.12374073581715182,
+            -0.16264501527917816,
+            0.10162010258145585,
+            0.05339911689926183
+          ],
+          [
+            -0.09310616980849826,
+            -0.044322400461504076,
+            -0.061547881693453876,
+            0.05170234162804663,
+            -0.04568291779501423,
+            0.011980465511093701,
+            -0.05426652894036412,
+            -0.06801923756860556
+          ],
+          [
+            -0.20039219786951934,
+            -0.15987788884352705,
+            0.024920392833601257,
+            -0.006560641643864532,
+            0.06908071426204233,
+            0.06681582543661652,
+            -0.023556261030565247,
+            0.02810910300392024
+          ],
+          [
+            -0.05244851864122915,
+            -0.03918226197975609,
+            -0.0018734108867693655,
+            -0.03612197181880843,
+            0.02166689581214538,
+            -0.04879941628214308,
+            -0.001431999649929972,
+            -0.017198848092221383
+          ],
+          [
+            0.22604899068368475,
+            0.29908393860856375,
+            -0.1804923713158738,
+            0.15731020235869994,
+            -0.221233783422286,
+            0.11948844940356382,
+            -0.12414868221132343,
+            -0.2361330373380143
+          ],
+          [
+            0.11592542951316584,
+            0.13854848956729077,
+            -0.14364410042880513,
+            0.10993108215349845,
+            -0.2344278905078357,
+            0.049438371932584324,
+            -0.19871213821704595,
+            -0.13603462701189084
+          ],
+          [
+            0.023317824146136847,
+            0.03022130291645845,
+            0.02978746468182843,
+            -0.011935250364522799,
+            -0.010643639130789645,
+            0.04669076340334465,
+            0.04943140995222075,
+            -0.026604395390588228
+          ],
+          [
+            0.0007376429181891825,
+            -0.03457480500932603,
+            -0.0028006633694313988,
+            -0.05884588914083863,
+            0.04236009430055635,
+            -0.023129591876939117,
+            0.04503222692405828,
+            0.004262364689294602
+          ],
+          [
+            0.0077597451817255185,
+            0.02726257849845822,
+            -0.031408801861429095,
+            0.06545923992470257,
+            -0.03905608223337245,
+            0.0018147812200228503,
+            -0.05873961448430028,
+            0.01267808141153949
+          ],
+          [
+            -0.028631853173325835,
+            -0.015577095018568559,
+            -0.011629763463397676,
+            0.0205929934383678,
+            -0.01732436950805314,
+            -0.009781821356054616,
+            -0.045478707225095456,
+            -0.020614769338536308
+          ],
+          [
+            0.02311311108512815,
+            0.031659383681419094,
+            0.021879833846952614,
+            -0.00598814361719352,
+            -0.004448193912930928,
+            0.019856280203848158,
+            0.07310097492750152,
+            -0.0053019194717223135
+          ],
+          [
+            -0.0029101405624311276,
+            -0.007427338055022249,
+            0.025045673871593566,
+            -0.02042426197833692,
+            0.017347428991500023,
+            0.012316233434374806,
+            -0.012314400465571572,
+            0.007911271732582973
+          ]
+        ],
+        "alpha": 0.2,
+        "clip": 3.0
+      },
+      "opening_profiles": 546,
+      "common_profiles": 440,
+      "opening_identities": 546,
+      "common_identities": 440,
+      "baseline": {
+        "common_top5_overlap_pct": 10.4091,
+        "zero_overlap_pct": 57.7273,
+        "same_top1_pct": 5.0,
+        "original_top5_recovered_pct": 9.0909,
+        "original_top5_available_pct": 83.8636,
+        "same_league_top5_opening_pct": 21.6818,
+        "same_league_top5_holdout_pct": 19.2273
+      },
+      "adjusted": {
+        "common_top5_overlap_pct": 8.0455,
+        "zero_overlap_pct": 67.2727,
+        "same_top1_pct": 1.5909,
+        "original_top5_recovered_pct": 6.7273,
+        "original_top5_available_pct": 82.9545,
+        "same_league_top5_opening_pct": 19.6364,
+        "same_league_top5_holdout_pct": 20.9545
+      },
+      "holdout_model_agreement_pct": 33.4545,
+      "chance_pct": 1.139,
+      "context_r2_opening": [
+        0.510449,
+        0.289265,
+        0.163547,
+        0.109543,
+        0.263785,
+        0.151209,
+        0.224019,
+        0.123553
+      ],
+      "context_r2_holdout": [
+        0.488608,
+        0.277315,
+        0.125194,
+        0.108242,
+        0.202312,
+        0.113759,
+        0.132428,
+        0.084813
+      ]
+    },
+    "FWD": {
+      "features": [
+        {
+          "name": "nonpenalty_shots_per90",
+          "group": "shooting",
+          "weight": 0.2,
+          "transform": "log1p",
+          "clip_low": 0.7050020305645226,
+          "clip_high": 1.4963784069063344,
+          "center": 1.1279399037626296,
+          "scale_iqr": 0.2869418005429436
+        },
+        {
+          "name": "open_passes_per90",
+          "group": "link_play",
+          "weight": 0.2,
+          "transform": "log1p",
+          "clip_low": 2.6355231954073783,
+          "clip_high": 3.757147200644967,
+          "center": 3.145109674628592,
+          "scale_iqr": 0.49978594348849104
+        },
+        {
+          "name": "key_passes_per90",
+          "group": "creation",
+          "weight": 0.1,
+          "transform": "log1p",
+          "clip_low": 0.0,
+          "clip_high": 0.724505260864181,
+          "center": 0.3064295381517329,
+          "scale_iqr": 0.2803424914095151
+        },
+        {
+          "name": "take_ons_per90",
+          "group": "duels",
+          "weight": 0.1,
+          "transform": "log1p",
+          "clip_low": 0.30408391358322284,
+          "clip_high": 1.5927632896717778,
+          "center": 0.965080896043587,
+          "scale_iqr": 0.5459218899217704
+        },
+        {
+          "name": "mean_event_x_share",
+          "group": "location",
+          "weight": 0.1,
+          "transform": "share",
+          "clip_low": 0.5770445356595613,
+          "clip_high": 0.6897994505494505,
+          "center": 0.6382307692307693,
+          "scale_iqr": 0.045054828639876754
+        },
+        {
+          "name": "crosses_per90",
+          "group": "creation",
+          "weight": 0.1,
+          "transform": "log1p",
+          "clip_low": 0.17462449851345418,
+          "clip_high": 1.5379817976391499,
+          "center": 0.8014045202593638,
+          "scale_iqr": 0.6917515095000155
+        },
+        {
+          "name": "aerial_duels_per90",
+          "group": "duels",
+          "weight": 0.1,
+          "transform": "log1p",
+          "clip_low": 0.6135965154309979,
+          "clip_high": 2.6417691344427663,
+          "center": 1.6804644409609595,
+          "scale_iqr": 0.895383081230011
+        },
+        {
+          "name": "wide_event_share",
+          "group": "location",
+          "weight": 0.1,
+          "transform": "share",
+          "clip_low": 0.24518030988619224,
+          "clip_high": 0.6469814010081696,
+          "center": 0.4066147859922179,
+          "scale_iqr": 0.2149968551472038
+        }
+      ],
+      "context_model": {
+        "center": [
+          40.70033434078352,
+          38.53770396408391,
+          0.16737879238263115,
+          0.16443583413186638,
+          0.47821812508749434,
+          0.4876181159389488,
+          0.5076413576339476,
+          0.20462046204620463,
+          0.2145214521452145,
+          0.1782178217821782,
+          0.21782178217821782,
+          0.1848184818481848
+        ],
+        "scale": [
+          9.03933846744663,
+          5.606519553070048,
+          0.024519080953212334,
+          0.014963086537971487,
+          0.020338897519374007,
+          0.019587201909523153,
+          0.07977644437056206,
+          0.40342400592701944,
+          0.41048994959039065,
+          0.3826960017839145,
+          0.4127656155579371,
+          0.3881502423231464
+        ],
+        "intercept": [
+          -0.035930176179369895,
+          0.02823886725608302,
+          0.07849929260697873,
+          -0.01800232822481162,
+          -0.047078553675016385,
+          0.03319034465722071,
+          -0.028139597911354824,
+          0.09143184737052078
+        ],
+        "beta": [
+          [
+            0.19941837111796784,
+            0.024927465936952435,
+            0.05627822711712027,
+            -0.024530534585958146,
+            0.1343043510452085,
+            -0.06920413815018954,
+            -0.083458746304554,
+            -0.12305169247926954
+          ],
+          [
+            -0.06632566851741138,
+            -0.03322949862233863,
+            -0.041869787150690875,
+            0.004671280172097283,
+            -0.03906026899359107,
+            -0.016639496445730276,
+            0.04396771752385865,
+            -0.01309423160416275
+          ],
+          [
+            -0.011705638195023727,
+            -0.12258035241318986,
+            -0.12539649595050958,
+            -0.06646913113323125,
+            0.0591679489597649,
+            -0.09421202915819128,
+            0.1586209419748591,
+            -0.0456871594136868
+          ],
+          [
+            -0.009845741104035575,
+            -0.03716432596156379,
+            -0.05753483449948525,
+            -0.048376612242115535,
+            0.0038679518535392142,
+            -0.03969999261598023,
+            0.03791932906850572,
+            -0.009176672480662213
+          ],
+          [
+            0.009256816727719197,
+            0.04153736369766704,
+            0.03993410308624227,
+            -0.008288641343661191,
+            0.07135423468700888,
+            0.04581438923436683,
+            -0.05609932097093795,
+            0.04376103068001903
+          ],
+          [
+            -0.016943803721843363,
+            -0.08479865287494057,
+            -0.10939039528824408,
+            -0.06920821004567287,
+            -0.1571174211256931,
+            -0.07017094211892241,
+            -0.02469433850371839,
+            -0.015589719970707627
+          ],
+          [
+            1.4709637634470009e-05,
+            -0.011715210750457073,
+            -0.013485604619199489,
+            -0.052697822958611557,
+            -0.005720394647553016,
+            -0.019793953820633828,
+            -0.012334308998189254,
+            -0.038521560492979716
+          ],
+          [
+            -0.011604844694993009,
+            -0.03139409647083287,
+            0.006717495925223249,
+            -0.012258378138557654,
+            0.05125776575400232,
+            -0.024998322842338536,
+            0.07073514449531472,
+            -0.02797721785917657
+          ],
+          [
+            -0.013418392180065776,
+            0.004314610942908728,
+            -0.02532029662324636,
+            0.04644844446774798,
+            -0.014014858208859693,
+            0.018686985109116937,
+            -0.018808221843425562,
+            0.06376612623001018
+          ],
+          [
+            -0.00458782195933987,
+            0.0017606524280574,
+            0.011334243309594311,
+            -0.004029458213270746,
+            -0.04495070889918862,
+            -0.014030629515670134,
+            0.055258639156172976,
+            -0.019528478233895755
+          ],
+          [
+            0.0358580150132131,
+            0.02259999720319252,
+            0.02698135194503878,
+            -0.03149809734271713,
+            -0.03153174294615369,
+            0.01868287383461922,
+            -0.07782186903011847,
+            -0.009779333436045807
+          ],
+          [
+            -0.007356497930271642,
+            0.002297387024664119,
+            -0.02007164990246943,
+            0.0010874486908086364,
+            0.03939717005625031,
+            0.00018529388533900784,
+            -0.025352909357560908,
+            -0.008704437466164172
+          ]
+        ],
+        "alpha": 0.2,
+        "clip": 3.0
+      },
+      "opening_profiles": 303,
+      "common_profiles": 225,
+      "opening_identities": 303,
+      "common_identities": 225,
+      "baseline": {
+        "common_top5_overlap_pct": 16.0,
+        "zero_overlap_pct": 43.1111,
+        "same_top1_pct": 5.7778,
+        "original_top5_recovered_pct": 13.6889,
+        "original_top5_available_pct": 79.6444,
+        "same_league_top5_opening_pct": 23.1111,
+        "same_league_top5_holdout_pct": 18.6667
+      },
+      "adjusted": {
+        "common_top5_overlap_pct": 11.2889,
+        "zero_overlap_pct": 57.7778,
+        "same_top1_pct": 4.0,
+        "original_top5_recovered_pct": 9.7778,
+        "original_top5_available_pct": 77.9556,
+        "same_league_top5_opening_pct": 21.6,
+        "same_league_top5_holdout_pct": 19.1111
+      },
+      "holdout_model_agreement_pct": 47.1111,
+      "chance_pct": 2.2321,
+      "context_r2_opening": [
+        0.175827,
+        0.180087,
+        0.233788,
+        0.04948,
+        0.289944,
+        0.085283,
+        0.274678,
+        0.071046
+      ],
+      "context_r2_holdout": [
+        0.173766,
+        0.180796,
+        0.11718,
+        0.053612,
+        0.278196,
+        0.047692,
+        0.278168,
+        0.097081
+      ]
+    }
+  },
+  "cases": [
+    {
+      "brief": "build_up_defender",
+      "role": "DEF",
+      "reference": "M. Hummels",
+      "reference_id": 14795,
+      "baseline": [
+        {
+          "id": 3306,
+          "teamId": 675,
+          "league": "spain",
+          "name": "Sergio Ramos",
+          "team": "Real Madrid",
+          "opening_rank": 1,
+          "holdout_rank": 19,
+          "distance": 0.20613556
+        },
+        {
+          "id": 14778,
+          "teamId": 2447,
+          "league": "germany",
+          "name": "Ö. Toprak",
+          "team": "Borussia Dortmund",
+          "opening_rank": 2,
+          "holdout_rank": 8,
+          "distance": 0.2151757
+        },
+        {
+          "id": 20461,
+          "teamId": 3159,
+          "league": "italy",
+          "name": "G. Chiellini",
+          "team": "Juventus",
+          "opening_rank": 3,
+          "holdout_rank": 9,
+          "distance": 0.24130739
+        },
+        {
+          "id": 3341,
+          "teamId": 676,
+          "league": "spain",
+          "name": "Piqué",
+          "team": "Barcelona",
+          "opening_rank": 4,
+          "holdout_rank": 148,
+          "distance": 0.26230493
+        },
+        {
+          "id": 14687,
+          "teamId": 2447,
+          "league": "germany",
+          "name": "S. Papastathopoulos",
+          "team": "Borussia Dortmund",
+          "opening_rank": 5,
+          "holdout_rank": 12,
+          "distance": 0.26932714
+        }
+      ],
+      "adjusted": [
+        {
+          "id": 29474,
+          "teamId": 3799,
+          "league": "france",
+          "name": "R. Thomas",
+          "team": "Angers",
+          "opening_rank": 1,
+          "holdout_rank": 102,
+          "distance": 0.14172831
+        },
+        {
+          "id": 3341,
+          "teamId": 676,
+          "league": "spain",
+          "name": "Piqué",
+          "team": "Barcelona",
+          "opening_rank": 2,
+          "holdout_rank": 216,
+          "distance": 0.15032595
+        },
+        {
+          "id": 268776,
+          "teamId": 1619,
+          "league": "england",
+          "name": "W. Hoedt",
+          "team": "Southampton",
+          "opening_rank": 3,
+          "holdout_rank": 26,
+          "distance": 0.18201967
+        },
+        {
+          "id": 25943,
+          "teamId": 3785,
+          "league": "france",
+          "name": "C. Kerbrat",
+          "team": "Guingamp",
+          "opening_rank": 4,
+          "holdout_rank": 121,
+          "distance": 0.1915416
+        },
+        {
+          "id": 144884,
+          "teamId": 3780,
+          "league": "france",
+          "name": "C. Jullien",
+          "team": "Toulouse",
+          "opening_rank": 5,
+          "holdout_rank": 305,
+          "distance": 0.19718193
+        }
+      ]
+    },
+    {
+      "brief": "midfield_connector",
+      "role": "MID",
+      "reference": "L. Modrić",
+      "reference_id": 8287,
+      "baseline": [
+        {
+          "id": 3345,
+          "teamId": 2444,
+          "league": "germany",
+          "name": "Thiago Alcântara",
+          "team": "Bayern München",
+          "opening_rank": 1,
+          "holdout_rank": 11,
+          "distance": 0.32339359
+        },
+        {
+          "id": 3353,
+          "teamId": 676,
+          "league": "spain",
+          "name": "Iniesta",
+          "team": "Barcelona",
+          "opening_rank": 2,
+          "holdout_rank": 16,
+          "distance": 0.33039672
+        },
+        {
+          "id": 3280,
+          "teamId": 680,
+          "league": "spain",
+          "name": "É. Banega",
+          "team": "Sevilla",
+          "opening_rank": 3,
+          "holdout_rank": 10,
+          "distance": 0.35526499
+        },
+        {
+          "id": 7936,
+          "teamId": 1611,
+          "league": "england",
+          "name": "P. Pogba",
+          "team": "Manchester United",
+          "opening_rank": 4,
+          "holdout_rank": 1,
+          "distance": 0.37743672
+        },
+        {
+          "id": 3443,
+          "teamId": 679,
+          "league": "spain",
+          "name": "Koke",
+          "team": "Atlético Madrid",
+          "opening_rank": 5,
+          "holdout_rank": 15,
+          "distance": 0.38705123
+        }
+      ],
+      "adjusted": [
+        {
+          "id": 3353,
+          "teamId": 676,
+          "league": "spain",
+          "name": "Iniesta",
+          "team": "Barcelona",
+          "opening_rank": 1,
+          "holdout_rank": 33,
+          "distance": 0.18328841
+        },
+        {
+          "id": 4278,
+          "teamId": 756,
+          "league": "spain",
+          "name": "Borja García",
+          "team": "Girona",
+          "opening_rank": 2,
+          "holdout_rank": 10,
+          "distance": 0.32470579
+        },
+        {
+          "id": 41056,
+          "teamId": 3776,
+          "league": "france",
+          "name": "Thiago Mendes",
+          "team": "Lille",
+          "opening_rank": 3,
+          "holdout_rank": 72,
+          "distance": 0.34372364
+        },
+        {
+          "id": 20911,
+          "teamId": 3204,
+          "league": "italy",
+          "name": "P. Schiattarella",
+          "team": "SPAL",
+          "opening_rank": 4,
+          "holdout_rank": 76,
+          "distance": 0.35593499
+        },
+        {
+          "id": 82518,
+          "teamId": 2457,
+          "league": "germany",
+          "name": "V. Darida",
+          "team": "Hertha BSC",
+          "opening_rank": 5,
+          "holdout_rank": 56,
+          "distance": 0.36477287
+        }
+      ]
+    },
+    {
+      "brief": "link_forward",
+      "role": "FWD",
+      "reference": "Roberto Firmino",
+      "reference_id": 15808,
+      "baseline": [
+        {
+          "id": 70129,
+          "teamId": 674,
+          "league": "spain",
+          "name": "Rodrigo",
+          "team": "Valencia",
+          "opening_rank": 1,
+          "holdout_rank": 4,
+          "distance": 0.29524704
+        },
+        {
+          "id": 5400,
+          "teamId": 691,
+          "league": "spain",
+          "name": "Gerard Moreno",
+          "team": "Espanyol",
+          "opening_rank": 2,
+          "holdout_rank": 5,
+          "distance": 0.32229959
+        },
+        {
+          "id": 25715,
+          "teamId": 3783,
+          "league": "france",
+          "name": "R. Rodelin",
+          "team": "Caen",
+          "opening_rank": 3,
+          "holdout_rank": 1,
+          "distance": 0.34691392
+        },
+        {
+          "id": 3682,
+          "teamId": 679,
+          "league": "spain",
+          "name": "A. Griezmann",
+          "team": "Atlético Madrid",
+          "opening_rank": 4,
+          "holdout_rank": 42,
+          "distance": 0.35732637
+        },
+        {
+          "id": 25923,
+          "teamId": 3772,
+          "league": "france",
+          "name": "N. de Préville",
+          "team": "Bordeaux",
+          "opening_rank": 5,
+          "holdout_rank": 162,
+          "distance": 0.39189289
+        }
+      ],
+      "adjusted": [
+        {
+          "id": 5400,
+          "teamId": 691,
+          "league": "spain",
+          "name": "Gerard Moreno",
+          "team": "Espanyol",
+          "opening_rank": 1,
+          "holdout_rank": 65,
+          "distance": 0.27531762
+        },
+        {
+          "id": 21177,
+          "teamId": 3193,
+          "league": "italy",
+          "name": "G. Pandev",
+          "team": "Genoa",
+          "opening_rank": 2,
+          "holdout_rank": 26,
+          "distance": 0.29607561
+        },
+        {
+          "id": 276944,
+          "teamId": 3782,
+          "league": "france",
+          "name": "J. Bamba",
+          "team": "Saint-Étienne",
+          "opening_rank": 3,
+          "holdout_rank": 41,
+          "distance": 0.31229278
+        },
+        {
+          "id": 3682,
+          "teamId": 679,
+          "league": "spain",
+          "name": "A. Griezmann",
+          "team": "Atlético Madrid",
+          "opening_rank": 4,
+          "holdout_rank": 43,
+          "distance": 0.31617406
+        },
+        {
+          "id": 11156,
+          "teamId": 3197,
+          "league": "italy",
+          "name": "M. Trotta",
+          "team": "Crotone",
+          "opening_rank": 5,
+          "holdout_rank": 53,
+          "distance": 0.32985767
+        }
+      ]
+    }
+  ],
+  "profiles": 1412,
+  "common_profiles": 1119,
+  "video_reviews_completed": 0,
+  "independent_scout_labels": 0,
+  "limitations": [
+    "One historical season; no independent scouting labels or video validation",
+    "Whole-fixture observed peer/opponent context, excludes player from own totals; not concurrent tracking or possession",
+    "League indicators capture dataset associations, not league strength or causal tactical effects",
+    "Common cohort is retrospective; not prospective validation",
+    "Fixed regularization and equal baseline/residual weights; no hyperparameter tuning on holdout",
+    "Adjustment may remove genuinely relevant style differences; no automatic replacement of existing model"
+  ],
+  "publication": {
+    "version": "0.10.0",
+    "dataset_doi": "10.6084/m9.figshare.c.4415000.v5",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "profiles": 1412,
+    "common_profiles": 1119,
+    "html_sha256": "91c2116a7a7b6e8ead637f5e08454992bd3371ccd7a5a23c0abbe9dc78c7baa7",
+    "assets": [
+      {
+        "path": "docs/context-data/context-v010-01-e4fc6ffa58.js",
+        "sha256": "e4fc6ffa58e0b06972d1f800089452df86956590a841883cdafc5f4bf0060cac",
+        "profiles": 102
+      },
+      {
+        "path": "docs/context-data/context-v010-02-3f76c9b47f.js",
+        "sha256": "3f76c9b47f969e5bd35ac11672fd51a93aa2b9e0ca53cb83dfaa4e7ff2d53597",
+        "profiles": 100
+      },
+      {
+        "path": "docs/context-data/context-v010-03-a7efd5c227.js",
+        "sha256": "a7efd5c227774b829459b066c38d682700ce4744b4ef6a68ffb8666673646497",
+        "profiles": 97
+      },
+      {
+        "path": "docs/context-data/context-v010-04-06058789ec.js",
+        "sha256": "06058789ece5f5109cc48596140875133004dcccc62a9c11c1884a2a35c09fbc",
+        "profiles": 100
+      },
+      {
+        "path": "docs/context-data/context-v010-05-135fc7a2f2.js",
+        "sha256": "135fc7a2f2980dd46b3acf5bd9508a404ff655b558c7aa6b781fa93876175c06",
+        "profiles": 103
+      },
+      {
+        "path": "docs/context-data/context-v010-06-e26b036302.js",
+        "sha256": "e26b036302969c77d66d393e924dc4b1a8555ef86c20c2f3e9177d4a48d6af67",
+        "profiles": 100
+      },
+      {
+        "path": "docs/context-data/context-v010-07-32d66f52af.js",
+        "sha256": "32d66f52af2bf0942c587df8c73001eae78d9c13011d6b73ce515bce39f02ff1",
+        "profiles": 101
+      },
+      {
+        "path": "docs/context-data/context-v010-08-398d7d68ed.js",
+        "sha256": "398d7d68edf5cce9c9f61210730032d64010b894d3e26f3f7ebf2b098fd5a5bd",
+        "profiles": 103
+      },
+      {
+        "path": "docs/context-data/context-v010-09-2438d62c12.js",
+        "sha256": "2438d62c1227d65a887904bbc76b95a829b75b937f409fe955206961dc55b58c",
+        "profiles": 100
+      },
+      {
+        "path": "docs/context-data/context-v010-10-d3875a2a45.js",
+        "sha256": "d3875a2a45529832ca4da21bd75bc815dba47c1a2104d87c8f61d2c35d5ee32c",
+        "profiles": 98
+      },
+      {
+        "path": "docs/context-data/context-v010-11-923ce6e7e8.js",
+        "sha256": "923ce6e7e812a2a43ad527a62f36c04649996d8f3191f857ce8d2260fadf8946",
+        "profiles": 98
+      },
+      {
+        "path": "docs/context-data/context-v010-12-7454ac44ad.js",
+        "sha256": "7454ac44add15f67a124ca257f3d2796a28477065ee58e6bdc54050728dfabc1",
+        "profiles": 105
+      },
+      {
+        "path": "docs/context-data/context-v010-13-f414d41704.js",
+        "sha256": "f414d41704477d8abeb8b22e7da30572807dc3ce84975a0f4e3e1ab736e3887a",
+        "profiles": 103
+      },
+      {
+        "path": "docs/context-data/context-v010-14-5083ad8fd6.js",
+        "sha256": "5083ad8fd6cd9ae183a89021763286224ccc58c1f3e9fa53b7fd2b45df0b0ed1",
+        "profiles": 102
+      }
+    ]
+  }
+}

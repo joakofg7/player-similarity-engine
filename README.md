@@ -1,6 +1,6 @@
 # Player Similarity Engine
 
-**Lab 09 · Football Intelligence — Phase 9: match-event evidence review, 2017/18.**  
+**Lab 09 · Football Intelligence — Phase 10: opportunity-context adjustment experiment, 2017/18.**  
 Independent educational portfolio project by Joaquín Ferraro Gutiérrez.
 
 [Español](README_ES.md) · [Feature definitions and methodology](docs/methodology.md) · [Real-data quality evidence](snapshot/quality_report.json) · [Test log](snapshot/test_results.txt)
@@ -8,6 +8,12 @@ Independent educational portfolio project by Joaquín Ferraro Gutiérrez.
 The objective is to retrieve comparable footballers by their observed playing profile, not to predict quality, identify guaranteed transfers or rank players across positions. This release adds historical robustness tests to the explainable KNN engine, weighted PCA and guarded cluster analysis. **Phase 7 publishes 1,499 real historical league-club profiles under the Wyscout dataset’s CC BY 4.0 terms. The earlier synthetic demo remains available, and individual StatsBomb profiles remain private. Qualitative/video validation remains pending.**
 
 ![StatsBomb source attribution](assets/statsbomb-logo-compact.png)
+
+## Phase 10 — Context-adjusted similarity
+
+[Open experiment](https://joakofg7.github.io/player-similarity-engine/context.html?lang=en) · [Methodology and findings](docs/context_methodology.md) · [Audit](snapshot/phase10/context_audit.json) · [Tests](snapshot/phase10/test_results.txt)
+
+Same-cohort comparison of the baseline and a role-specific ridge residualization against teammate/opponent event context plus league indicators. Fit on 1,412 opening-window profiles; evaluate 1,119 common profiles with the frozen model. Mean top-five identity overlap decreases from 7.22% to 5.37% (DEF), 10.41% to 8.05% (MID), and 16.00% to 11.29% (FWD). Retain baseline as the primary model; context adjustment is an experimental sensitivity analysis, not a validated improvement. Video review remains pending.
 
 ## Phase 9 — Event Review
 

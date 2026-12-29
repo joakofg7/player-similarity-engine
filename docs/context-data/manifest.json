@@ -1,0 +1,80 @@
+{
+  "version": "0.10.0",
+  "dataset_doi": "10.6084/m9.figshare.c.4415000.v5",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "profiles": 1412,
+  "common_profiles": 1119,
+  "html_sha256": "91c2116a7a7b6e8ead637f5e08454992bd3371ccd7a5a23c0abbe9dc78c7baa7",
+  "assets": [
+    {
+      "path": "docs/context-data/context-v010-01-e4fc6ffa58.js",
+      "sha256": "e4fc6ffa58e0b06972d1f800089452df86956590a841883cdafc5f4bf0060cac",
+      "profiles": 102
+    },
+    {
+      "path": "docs/context-data/context-v010-02-3f76c9b47f.js",
+      "sha256": "3f76c9b47f969e5bd35ac11672fd51a93aa2b9e0ca53cb83dfaa4e7ff2d53597",
+      "profiles": 100
+    },
+    {
+      "path": "docs/context-data/context-v010-03-a7efd5c227.js",
+      "sha256": "a7efd5c227774b829459b066c38d682700ce4744b4ef6a68ffb8666673646497",
+      "profiles": 97
+    },
+    {
+      "path": "docs/context-data/context-v010-04-06058789ec.js",
+      "sha256": "06058789ece5f5109cc48596140875133004dcccc62a9c11c1884a2a35c09fbc",
+      "profiles": 100
+    },
+    {
+      "path": "docs/context-data/context-v010-05-135fc7a2f2.js",
+      "sha256": "135fc7a2f2980dd46b3acf5bd9508a404ff655b558c7aa6b781fa93876175c06",
+      "profiles": 103
+    },
+    {
+      "path": "docs/context-data/context-v010-06-e26b036302.js",
+      "sha256": "e26b036302969c77d66d393e924dc4b1a8555ef86c20c2f3e9177d4a48d6af67",
+      "profiles": 100
+    },
+    {
+      "path": "docs/context-data/context-v010-07-32d66f52af.js",
+      "sha256": "32d66f52af2bf0942c587df8c73001eae78d9c13011d6b73ce515bce39f02ff1",
+      "profiles": 101
+    },
+    {
+      "path": "docs/context-data/context-v010-08-398d7d68ed.js",
+      "sha256": "398d7d68edf5cce9c9f61210730032d64010b894d3e26f3f7ebf2b098fd5a5bd",
+      "profiles": 103
+    },
+    {
+      "path": "docs/context-data/context-v010-09-2438d62c12.js",
+      "sha256": "2438d62c1227d65a887904bbc76b95a829b75b937f409fe955206961dc55b58c",
+      "profiles": 100
+    },
+    {
+      "path": "docs/context-data/context-v010-10-d3875a2a45.js",
+      "sha256": "d3875a2a45529832ca4da21bd75bc815dba47c1a2104d87c8f61d2c35d5ee32c",
+      "profiles": 98
+    },
+    {
+      "path": "docs/context-data/context-v010-11-923ce6e7e8.js",
+      "sha256": "923ce6e7e812a2a43ad527a62f36c04649996d8f3191f857ce8d2260fadf8946",
+      "profiles": 98
+    },
+    {
+      "path": "docs/context-data/context-v010-12-7454ac44ad.js",
+      "sha256": "7454ac44add15f67a124ca257f3d2796a28477065ee58e6bdc54050728dfabc1",
+      "profiles": 105
+    },
+    {
+      "path": "docs/context-data/context-v010-13-f414d41704.js",
+      "sha256": "f414d41704477d8abeb8b22e7da30572807dc3ce84975a0f4e3e1ab736e3887a",
+      "profiles": 103
+    },
+    {
+      "path": "docs/context-data/context-v010-14-5083ad8fd6.js",
+      "sha256": "5083ad8fd6cd9ae183a89021763286224ccc58c1f3e9fa53b7fd2b45df0b0ed1",
+      "profiles": 102
+    }
+  ]
+}

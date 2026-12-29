@@ -1,10 +1,16 @@
 # Player Similarity Engine · Lab 09
 
-Proyecto personal de Football Intelligence para explorar jugadores con estilos estadísticos similares. **Fase 9: revisión de eventos del caso de delantero asociativo, sobre datos históricos reales de las cinco grandes ligas europeas (2017/18).** Se conserva la demo ficticia y se mantienen en privado los perfiles individuales de StatsBomb. Queda pendiente la revisión cualitativa mediante vídeo.
+Proyecto personal de Football Intelligence para explorar jugadores con estilos estadísticos similares. **Fase 10: experimento de ajuste contextual, sobre datos históricos reales de las cinco grandes ligas europeas (2017/18).** Se conserva la demo ficticia y se mantienen en privado los perfiles individuales de StatsBomb. Queda pendiente la revisión cualitativa mediante vídeo.
 
 [English](README.md) · [Metodología técnica](docs/methodology.md) · [Auditoría real](snapshot/quality_report.json) · [Pruebas](snapshot/test_results.txt)
 
 ![StatsBomb source attribution](assets/statsbomb-logo-compact.png)
+
+## Fase 10 — Similitud con ajuste contextual
+
+[Abrir experimento](https://joakofg7.github.io/player-similarity-engine/context.html?lang=es) · [Metodología y resultados](docs/context_methodology.md) · [Auditoría](snapshot/phase10/context_audit.json) · [Pruebas](snapshot/phase10/test_results.txt)
+
+Comparación sobre la misma cohorte del modelo original y un ajuste ridge por posición, que residualiza las métricas respecto al contexto de eventos de compañeros, rivales y liga. Ajuste con 1.412 perfiles de la primera ventana y evaluación congelada sobre 1.119 perfiles comunes. El solapamiento medio de los cinco vecinos disminuye de 7,22% a 5,37% (DEF), 10,41% a 8,05% (MID) y 16,00% a 11,29% (FWD). Se conserva el modelo original como referencia; el ajuste es un diagnóstico experimental, no una mejora validada. Revisión de vídeo pendiente.
 
 ## Fase 9 — Event Review
 

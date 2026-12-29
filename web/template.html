@@ -6,7 +6,7 @@
 @media(max-width:650px){.controls .field{grid-column:1/-1}.field input,.field select{width:100%}}
 </style></head>
 <body><main class="app">
-<header class="header"><div><div class="kicker">FOOTBALL INTELLIGENCE / LAB 09</div><h1>Player Similarity Engine</h1><p class="sub" data-i="subtitle"></p><a id="casebookLink" class="casebook-link" hidden href="cases.html" target="_blank" rel="noopener noreferrer"></a></div><button id="lang" class="lang" aria-label="Change language">EN</button></header>
+<header class="header"><div><div class="kicker">FOOTBALL INTELLIGENCE / LAB 09</div><h1>Player Similarity Engine</h1><p class="sub" data-i="subtitle"></p><a id="casebookLink" class="casebook-link" hidden href="cases.html" target="_blank" rel="noopener noreferrer"></a> <a id="contextLink" class="casebook-link" hidden href="context.html" target="_blank" rel="noopener noreferrer"></a></div><button id="lang" class="lang" aria-label="Change language">EN</button></header>
 <div id="mode" class="notice" role="note">Cargando datos y motor de similitud… / Loading data and similarity engine…</div>
 <div class="panel">
  <div class="panelhead"><h2 data-i="reference"></h2><button id="reset" data-i="reset"></button></div>
@@ -95,7 +95,7 @@ function translate(){
  $("querySearch").placeholder=T().queryPlaceholder;$("candidateSearch").placeholder=T().candidatePlaceholder;
  const m=$("mode");m.replaceChildren(make("strong",D.mode==="demo"?T().demoTitle:T().privateTitle),document.createTextNode(" — "+(D.mode==="demo"?T().demoText:T().privateText)+(D.mode==="league"?" · "+fmt(D.expectedProfiles||D.profiles.length,0)+(lang==="es"?" perfiles elegibles":" eligible profiles"):"")));
  set($("source"),D.mode==="demo"?T().demoSource:T().privateSource);
- if(D.mode==="league"){$("casebookLink").hidden=false;$("casebookLink").href="cases.html?lang="+lang;set($("casebookLink"),lang==="es"?"Casos de scouting · validación temporal ↗":"Scouting cases · temporal validation ↗")}
+ if(D.mode==="league"){$("casebookLink").hidden=false;$("casebookLink").href="cases.html?lang="+lang;set($("casebookLink"),lang==="es"?"Casos de scouting · validación temporal ↗":"Scouting cases · temporal validation ↗");$("contextLink").hidden=false;$("contextLink").href="context.html?lang="+lang;set($("contextLink"),lang==="es"?"Ajuste contextual · experimento ↗":"Context adjustment · experiment ↗")}
  options($("role"),Object.keys(cohorts).map(r=>[r,r+" · "+L(ROLE[r])]),role);
  options($("tournament"),[["all",T().all],...Array.from(new Set(D.profiles.map(p=>p.t))).sort().map(t=>[t,tournamentName(t)])],$("tournament").value||"all");
  syncQueries(false);render();
