@@ -1,10 +1,14 @@
 import hashlib
 import json
-import re
+import shutil
+import subprocess
 import unittest
 from collections import Counter
 from pathlib import Path
-import numpy as np
+try:
+    import numpy as np
+except ImportError:
+    np=None # Preserve the existing standard-library CI contract.
 from pse.league_context import match_context, fit_context, predict, evaluate_one, top_indices, LEAGUE_FIELDS
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -28,13 +32,15 @@ class ContextTest(unittest.TestCase):
         fixtures={1:{'league':'england','teams':{'1':{'side':'home'},'2':{'side':'away'}}}}
         totals={('england',1,1):[540,peers+target],('england',1,2):[900,opponent]}
         a=match_context(key,(1,90,target),totals,fixtures)
-        np.testing.assert_allclose(a,[20,18,.2,.25,.55,.5,1])
+        for observed,expected in zip(a,[20,18,.2,.25,.55,.5,1]):
+            self.assertAlmostEqual(observed,expected)
         extra=Counter(open_passes=100,pass_geometry=100,long_passes=50,location_events=100,x_sum=1000)
         totals['england',1,1][1].update(extra)
         self.assertEqual(a,match_context(key,(1,90,target+extra),totals,fixtures))
         del totals['england',1,2]
         self.assertIsNone(match_context(key,(1,90,target),totals,fixtures))
 
+    @unittest.skipUnless(np is not None,"Install requirements-phase4.txt for numeric context fit")
     def test_frozen_context_fit(self):
         X=np.array([[0,1],[1,1],[2,1],[3,1]],float)
         Y=np.column_stack([X[:,0]*3, X[:,0]*-2+1])
@@ -58,7 +64,10 @@ class ContextTest(unittest.TestCase):
         self.assertEqual(self.audit['independent_scout_labels'],0)
         self.assertIn('context.html', (ROOT/'docs/index.html').read_text())
         self.assertIn('context.html', (ROOT/'docs/cases.html').read_text())
+        if shutil.which('node'):
+            subprocess.run(['node','tests/test_context.js'],cwd=ROOT,check=True,capture_output=True,text=True)
 
+    @unittest.skipUnless(np is not None,"Install requirements-phase4.txt for numeric context parity")
     def test_frozen_residuals_and_recompute_temporal_metrics(self):
         for role,info in self.audit['roles'].items():
             rows=[r for r in self.rows if r[3]==role]

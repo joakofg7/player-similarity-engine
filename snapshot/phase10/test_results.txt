@@ -96,3 +96,25 @@ test_transfer_never_fits_on_target_tournament (test_validation.ValidationTests.t
 Ran 87 tests in 117.374s
 
 OK
+
+Follow-up — CI dependency compatibility: targeted Phase 10 tests after optional NumPy guard
+test_frozen_context_fit (test_context.ContextTest.test_frozen_context_fit) ... ok
+test_frozen_residuals_and_recompute_temporal_metrics (test_context.ContextTest.test_frozen_residuals_and_recompute_temporal_metrics) ... ok
+test_leave_player_out (test_context.ContextTest.test_leave_player_out) ... ok
+test_public_integrity (test_context.ContextTest.test_public_integrity) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.462s
+
+OK
+
+Standard-library-only runner (python -S): numeric tests explicitly optional, public data and UI checks still run
+test_frozen_context_fit (test_context.ContextTest.test_frozen_context_fit) ... skipped 'Install requirements-phase4.txt for numeric context fit'
+test_frozen_residuals_and_recompute_temporal_metrics (test_context.ContextTest.test_frozen_residuals_and_recompute_temporal_metrics) ... skipped 'Install requirements-phase4.txt for numeric context parity'
+test_leave_player_out (test_context.ContextTest.test_leave_player_out) ... ok
+test_public_integrity (test_context.ContextTest.test_public_integrity) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.490s
+
+OK (skipped=2)
