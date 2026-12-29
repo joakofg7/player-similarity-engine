@@ -1,6 +1,6 @@
 # Player Similarity Engine
 
-**Lab 09 · Football Intelligence — Phase 10: opportunity-context adjustment experiment, 2017/18.**  
+**Lab 09 · Football Intelligence — Phase 11: independent club-to-international transfer test.**  
 Independent educational portfolio project by Joaquín Ferraro Gutiérrez.
 
 [Español](README_ES.md) · [Feature definitions and methodology](docs/methodology.md) · [Real-data quality evidence](snapshot/quality_report.json) · [Test log](snapshot/test_results.txt)
@@ -8,6 +8,12 @@ Independent educational portfolio project by Joaquín Ferraro Gutiérrez.
 The objective is to retrieve comparable footballers by their observed playing profile, not to predict quality, identify guaranteed transfers or rank players across positions. This release adds historical robustness tests to the explainable KNN engine, weighted PCA and guarded cluster analysis. **Phase 7 publishes 1,499 real historical league-club profiles under the Wyscout dataset’s CC BY 4.0 terms. The earlier synthetic demo remains available, and individual StatsBomb profiles remain private. Qualitative/video validation remains pending.**
 
 ![StatsBomb source attribution](assets/statsbomb-logo-compact.png)
+
+## Phase 11 — Independent validation
+
+[Open validation explorer](https://joakofg7.github.io/player-similarity-engine/transfer.html?lang=en) · [Methodology](docs/transfer_methodology.md) · [Audit](snapshot/phase11/transfer_audit.json) · [Tests](snapshot/phase11/test_results.txt)
+
+No refit: the frozen Phase 10 feature/weight/scale/ridge specification is transferred to disjoint Wyscout World Cup 2018 and Euro 2016 matches, with league and nominal home inputs neutralized at training means for the contextual variant in both domains. Primary World Cup: 109 common identities; original versus neutral-context top-five neighbour persistence 27.71% vs 24.95%, identity top-five retrieval 48.62% vs 38.53%. Euro 2016 retrospective contrast: 80; 31.75% vs 29.00% and 51.25% vs 42.50%. Original remains primary. Neither tournament is a second club season or video/scouting validation.
 
 ## Phase 10 — Context-adjusted similarity
 

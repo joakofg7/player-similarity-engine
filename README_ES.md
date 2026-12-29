@@ -1,10 +1,16 @@
 # Player Similarity Engine · Lab 09
 
-Proyecto personal de Football Intelligence para explorar jugadores con estilos estadísticos similares. **Fase 10: experimento de ajuste contextual, sobre datos históricos reales de las cinco grandes ligas europeas (2017/18).** Se conserva la demo ficticia y se mantienen en privado los perfiles individuales de StatsBomb. Queda pendiente la revisión cualitativa mediante vídeo.
+Proyecto personal de Football Intelligence para explorar jugadores con estilos estadísticos similares. **Fase 11: prueba independiente club-selección, con liga 2017/18 y torneos internacionales.** Se conserva la demo ficticia y se mantienen en privado los perfiles individuales de StatsBomb. Queda pendiente la revisión cualitativa mediante vídeo.
 
 [English](README.md) · [Metodología técnica](docs/methodology.md) · [Auditoría real](snapshot/quality_report.json) · [Pruebas](snapshot/test_results.txt)
 
 ![StatsBomb source attribution](assets/statsbomb-logo-compact.png)
+
+## Fase 11 — Validación independiente
+
+[Abrir explorador](https://joakofg7.github.io/player-similarity-engine/transfer.html?lang=es) · [Metodología](docs/transfer_methodology.md) · [Auditoría](snapshot/phase11/transfer_audit.json) · [Pruebas](snapshot/phase11/test_results.txt)
+
+Sin reajuste: se transfiere el modelo congelado de fase 10 a los partidos Wyscout del Mundial 2018 (posterior) y la Eurocopa 2016 (retrospectiva). En la variante contextual se neutralizan liga y localía nominal en ambas muestras con medias de entrenamiento. Mundial: 109 identidades comunes; persistencia de cinco vecinos original 27,71% vs contexto neutral 24,95%; recuperación de la propia identidad en top 5 48,62% vs 38,53%. Eurocopa: 80, 31,75% vs 29,00% y 51,25% vs 42,50%. El original sigue como referencia. No sustituye una segunda temporada de liga ni verifica similitud por vídeo.
 
 ## Fase 10 — Similitud con ajuste contextual
 

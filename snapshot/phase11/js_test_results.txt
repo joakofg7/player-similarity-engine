@@ -1,0 +1,1 @@
+PASS: verified assets; both languages; 378 Python/JS query-mode parity checks; tournament, gate, role, mode and search; small-cohort guard; export

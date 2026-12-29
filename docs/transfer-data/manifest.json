@@ -1,0 +1,39 @@
+{
+  "version": "0.11.0",
+  "dataset_doi": "10.6084/m9.figshare.c.4415000.v5",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "frozen_phase10_sha256": "bb622259afdecf6b0f78721260f993dea11fcc5bce32fe3e3d5089dffec6a28f",
+  "html_sha256": "db34f270f5fb7b4f0a6f4e8c6243fff7635f6ee0970d7ecd6f63755ac0a0563d",
+  "assets": [
+    {
+      "path": "docs/transfer-data/transfer-v011-world2018-01-a0e8927337.js",
+      "sha256": "a0e8927337ac73f55aae022910268002c7025547c34e560b1d95edb5c15dcee8",
+      "tournament": "world2018",
+      "profiles": 64
+    },
+    {
+      "path": "docs/transfer-data/transfer-v011-world2018-02-27a85ba4c9.js",
+      "sha256": "27a85ba4c9d4042e78e4ca83dbc6ac894b8e7b6571d5f120c2864d5a9c75aed0",
+      "tournament": "world2018",
+      "profiles": 64
+    },
+    {
+      "path": "docs/transfer-data/transfer-v011-world2018-03-9ad383890b.js",
+      "sha256": "9ad383890bf7379d0af68708ff08a62bf23e7fb0ccfd67170d9e7c446dfe5561",
+      "tournament": "world2018",
+      "profiles": 12
+    },
+    {
+      "path": "docs/transfer-data/transfer-v011-euro2016-01-6b90d15cfe.js",
+      "sha256": "6b90d15cfeb083e687a6f177fa25b28f9894ab1c1be3e609f4cd5a2f8eea63c5",
+      "tournament": "euro2016",
+      "profiles": 65
+    },
+    {
+      "path": "docs/transfer-data/transfer-v011-euro2016-02-8b3c5fa779.js",
+      "sha256": "8b3c5fa779a255fdcc2905669caefe069c779e4b479a96a6610fad167bfebe4d",
+      "tournament": "euro2016",
+      "profiles": 29
+    }
+  ]
+}
