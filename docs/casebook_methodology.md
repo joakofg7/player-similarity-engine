@@ -56,3 +56,7 @@ python -m unittest discover -s tests -p test_casebook.py -v
 ```
 
 The raw dataset must be present in `data/wyscout/raw` and pass the pinned manifest verification from Phase 7 (run `python -m pse.league --download` to acquire if needed). The casebook and public audit contain derived profile-level observations and navigation cues, not full raw event arrays. The sources JSON stores only links and short original paraphrases.
+
+## Follow-up · Phase 9
+
+[Event Review](https://joakofg7.github.io/player-similarity-engine/event-review.html) extends the frozen forward case using 777 recorded actions from its preselected home/away fixtures. See the [event review methodology and sample findings](event_review_methodology.md). No full-match visual assessment or independent labels have been obtained; the Phase 8 model and ranking remain unchanged.

@@ -1,10 +1,16 @@
 # Player Similarity Engine · Lab 09
 
-Proyecto personal de Football Intelligence para explorar jugadores con estilos estadísticos similares. **Fase 8: validación temporal y cuaderno de scouting sobre la edición pública de 1.499 perfiles reales de las cinco grandes ligas europeas (2017/18).** Se conserva la demo ficticia y se mantienen en privado los perfiles individuales de StatsBomb. Queda pendiente la revisión cualitativa mediante vídeo.
+Proyecto personal de Football Intelligence para explorar jugadores con estilos estadísticos similares. **Fase 9: revisión de eventos del caso de delantero asociativo, sobre datos históricos reales de las cinco grandes ligas europeas (2017/18).** Se conserva la demo ficticia y se mantienen en privado los perfiles individuales de StatsBomb. Queda pendiente la revisión cualitativa mediante vídeo.
 
 [English](README.md) · [Metodología técnica](docs/methodology.md) · [Auditoría real](snapshot/quality_report.json) · [Pruebas](snapshot/test_results.txt)
 
 ![StatsBomb source attribution](assets/statsbomb-logo-compact.png)
+
+## Fase 9 — Event Review
+
+[Explorador de eventos bilingüe](https://joakofg7.github.io/player-similarity-engine/event-review.html?lang=es) · [Resultados del piloto y metodología](docs/event_review_methodology.md) · [Auditoría](snapshot/phase9/event_review_audit.json) · [Pruebas](snapshot/phase9/test_results.txt)
+
+El caso de delantero asociativo incorpora 777 acciones admisibles de 14 registros jugador-partido (7 perfiles, 13 partidos distintos). Compara a Firmino con los seis perfiles, filtra por local/visitante y tipo de acción, consulta mapas y el registro cronológico, destaca un evento y exporta evidencia trazable. En los cuatro partidos del piloto, Firmino registra 34,50 pases/90 y 8,00 duelos aéreos/90 frente a 28,95 y 2,11 de Rodrigo, que tiene más tiros sin penalti (3,16 frente a 2,00 por 90). Son diferencias descriptivas de muestra, no una confirmación táctica ni un nuevo ranking. La validación mediante vídeo sigue pendiente.
 
 ## Fase 8 — Scouting Casebook
 

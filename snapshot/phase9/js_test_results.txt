@@ -1,0 +1,1 @@
+PASS: bilingual rendering, action and fixture filters, candidate selection, export contract

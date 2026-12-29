@@ -1,6 +1,6 @@
 # Player Similarity Engine
 
-**Lab 09 · Football Intelligence — Phase 8: Scouting Casebook — temporal replication, 2017/18.**  
+**Lab 09 · Football Intelligence — Phase 9: match-event evidence review, 2017/18.**  
 Independent educational portfolio project by Joaquín Ferraro Gutiérrez.
 
 [Español](README_ES.md) · [Feature definitions and methodology](docs/methodology.md) · [Real-data quality evidence](snapshot/quality_report.json) · [Test log](snapshot/test_results.txt)
@@ -8,6 +8,12 @@ Independent educational portfolio project by Joaquín Ferraro Gutiérrez.
 The objective is to retrieve comparable footballers by their observed playing profile, not to predict quality, identify guaranteed transfers or rank players across positions. This release adds historical robustness tests to the explainable KNN engine, weighted PCA and guarded cluster analysis. **Phase 7 publishes 1,499 real historical league-club profiles under the Wyscout dataset’s CC BY 4.0 terms. The earlier synthetic demo remains available, and individual StatsBomb profiles remain private. Qualitative/video validation remains pending.**
 
 ![StatsBomb source attribution](assets/statsbomb-logo-compact.png)
+
+## Phase 9 — Event Review
+
+[Open bilingual event review](https://joakofg7.github.io/player-similarity-engine/event-review.html?lang=en) · [Pilot findings / methodology](docs/event_review_methodology.md) · [Audit](snapshot/phase9/event_review_audit.json) · [Test log](snapshot/phase9/test_results.txt)
+
+The fixed Phase 8 forward case now includes 777 admissible recorded actions from 14 player-fixture records (7 profiles, 13 distinct fixtures). Compare Firmino with the six profiles in a chronological, fixture-linked action ledger and pitch map; change home/away and action filters, highlight an event and export traceable local evidence. In the four pilot fixtures, Firmino records 34.50 passes/90 and 8.00 aerial duels/90; Rodrigo records 28.95 and 2.11, with more non-penalty shots (3.16 vs 2.00 per 90). These are descriptive sample differences, not verified tactical roles or a new model ranking. No videos or independent scout ratings are claimed.
 
 ## Phase 8 — Scouting Casebook
 
